@@ -49,7 +49,7 @@ test('HTML internal anchors, local assets, and key content are valid', async () 
 
     const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
     const internalLinks = [...html.matchAll(/\bhref="#([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(internalLinks.length >= 7, 'Expected section anchor links');
+    assert.ok(internalLinks.length >= 6, 'Expected section anchor links');
     for (const target of internalLinks) {
         assert.ok(ids.has(target), `Missing target id="${target}" for anchor href="#${target}"`);
     }
@@ -58,6 +58,9 @@ test('HTML internal anchors, local assets, and key content are valid', async () 
         assert.ok(html.includes(asset), `Expected index.html to reference ${asset}`);
         await access(join(ROOT, asset));
     }
+
+    // Verify Sun and Moon icon toggle is present
+    assert.ok(html.includes('theme-icon-sun') && html.includes('theme-icon-moon'), 'Expected Sun and Moon SVG icons');
 
     // Legacy template blue/purple leftovers must be gone
     assert.ok(!/4f8ef7|79,\s*142,\s*247|167,\s*139,\s*250/i.test(html), 'Found leftover template blue/purple colors');
@@ -78,20 +81,29 @@ test('HTML internal anchors, local assets, and key content are valid', async () 
     }
 });
 
-test('Dark (Editorial Carbon) and Light (Catppuccin Latte) themes pass WCAG AA contrast', async () => {
+test('Dark (Obsidian & Copper) and Light (Cappuccino) themes pass WCAG AA contrast', async () => {
     const html = await readFile(join(ROOT, 'index.html'), 'utf8');
     const darkVars = parseCssBlockVars(html, /:root,\s*\[data-theme="dark"\]\s*\{([\s\S]*?)\n\s*\}/);
     const lightVars = parseCssBlockVars(html, /\[data-theme="light"\]\s*\{([\s\S]*?)\n\s*\}/);
 
-    // Light theme must match Catppuccin Latte base & text
-    assert.equal(lightVars['--bg'], '#eff1f5');
-    assert.equal(lightVars['--ink'], '#4c4f69');
-    assert.notEqual(darkVars['--bg'], lightVars['--bg']);
+    // Verify exact requested palettes
+    assert.equal(darkVars['--bg'], '#171717');
+    assert.equal(darkVars['--surface'], '#292522');
+    assert.equal(darkVars['--ink'], '#f5f1ea');
+    assert.equal(darkVars['--accent'], '#d99a68');
+    assert.equal(darkVars['--mute'], '#a99b8b');
+
+    assert.equal(lightVars['--bg'], '#f4ebe1');
+    assert.equal(lightVars['--surface'], '#fdf8f2');
+    assert.equal(lightVars['--ink'], '#23170f');
+    assert.equal(lightVars['--accent'], '#6f4e37');
 
     for (const [label, vars] of [['dark', darkVars], ['light', lightVars]]) {
         for (const fgKey of ['--ink', '--ink-2', '--mute', '--accent']) {
             const ratio = contrastRatio(vars[fgKey], vars['--bg']);
             assert.ok(ratio >= 4.5, `${label} ${fgKey} (${vars[fgKey]}) on --bg (${vars['--bg']}) contrast ${ratio.toFixed(2)} < 4.5`);
+            const surfRatio = contrastRatio(vars[fgKey], vars['--surface']);
+            assert.ok(surfRatio >= 4.5, `${label} ${fgKey} (${vars[fgKey]}) on --surface (${vars['--surface']}) contrast ${surfRatio.toFixed(2)} < 4.5`);
         }
         const btnRatio = contrastRatio(vars['--btn-ink'], vars['--btn-bg']);
         assert.ok(btnRatio >= 4.5, `${label} button text contrast ${btnRatio.toFixed(2)} < 4.5`);
@@ -115,7 +127,7 @@ test('local dev server serves /, /brand, /brand.md, and assets safely', async (t
     const brandMdRes = await fetch(`${srv.url}/brand.md`);
     assert.equal(brandMdRes.status, 200);
     assert.match(brandMdRes.headers.get('content-type') || '', /text\/markdown/);
-    assert.match(await brandMdRes.text(), /Catppuccin Latte/);
+    assert.match(await brandMdRes.text(), /Cappuccino/);
 
     const imgRes = await fetch(`${srv.url}/unnamed.jpg`);
     assert.equal(imgRes.status, 200);

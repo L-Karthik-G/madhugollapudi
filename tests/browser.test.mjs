@@ -36,7 +36,7 @@ try {
     assert.equal(await page.getAttribute('html', 'data-theme'), toggledTheme, 'Theme should persist across reload');
 
     // Verify Writing & Speaking filters
-    const visibleCount = () => page.locator('#writing-list .editorial-row:not([hidden])').count();
+    const visibleCount = () => page.locator('#writing-list .insight-card:not([hidden])').count();
     assert.equal(await visibleCount(), 11);
     await page.click('.filter-tab[data-filter="article"]');
     assert.equal(await visibleCount(), 7);

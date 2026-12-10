@@ -4,9 +4,9 @@ Personal executive portfolio website of Madhusudhana Rao Gollapudi (`madhugollap
 
 ## Design & Themes
 
-- **Layout:** Asymmetric editorial portfolio with a sticky left section index, dossier hero split, numbered impact ledger, chronological timeline, and filterable thought-leadership index.
-- **Dark Theme (`Editorial Carbon & Copper`):** `#0b0a0a` ground, `#f1ece6` / `#cfc8c0` ink, `#ff6b4a` copper accent.
-- **Light Theme (`Catppuccin Latte`):** `#eff1f5` base, `#e6e9ef` mantle, `#4c4f69` text, `#5c5f77` subtext, `#d20f39` accent.
+- **Typography:** `Space Grotesk` (display & metric numerals), `Plus Jakarta Sans` (body prose), `JetBrains Mono` (eyebrows, credentials, dates).
+- **Dark Theme (`Obsidian & Burnished Copper`):** `#171717` background, `#292522` surfaces, `#F5F1EA` text, `#D99A68` copper, `#A99B8B` muted taupe.
+- **Light Theme (`Cappuccino` — matched to `karthikgollapudi.com`):** `#f4ebe1` background, `#fdf8f2` cards, `#eadbc8` secondary, `#23170f` text, `#6f4e37` accent, `#7c5e48` muted.
 - **Brand Standard:** Documented in [BRAND.md](BRAND.md) and served live at `/brand` ([brand.html](brand.html)) and `/brand.md`.
 
 ## Run & Test Locally
