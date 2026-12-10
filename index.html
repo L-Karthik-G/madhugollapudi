@@ -42,7 +42,7 @@
             --btn-bg: #82A8C5;
             --btn-ink: #191512;
             --btn-hover: #97b9d3;
-            --nav-bg: rgba(25, 21, 18, 0.92);
+            --nav-bg: rgba(25, 21, 18, 0.72);
             --shadow: none;
             --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -65,7 +65,7 @@
             --btn-bg: #6f4e37;
             --btn-ink: #fdf8f3;
             --btn-hover: #543927;
-            --nav-bg: rgba(244, 235, 225, 0.90);
+            --nav-bg: rgba(244, 235, 225, 0.75);
             --shadow: 0 10px 28px -12px rgba(59, 38, 24, 0.14);
         }
 
@@ -295,25 +295,47 @@
             margin-top: 0.4rem;
         }
 
-        .client-line {
-            margin-top: 1.5rem;
-            padding-top: 1.15rem;
+        .org-section {
+            margin-top: 1.75rem;
+            padding-top: 1.35rem;
             border-top: 1px solid var(--line);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem 1.5rem;
-            align-items: baseline;
         }
-        .client-label {
+        .org-heading {
             font-family: var(--mono);
             font-size: 0.72rem;
             font-weight: 600;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--accent);
-            min-width: 118px;
+            margin-bottom: 0.85rem;
         }
-        .organization-names { font-size: 0.94rem; color: var(--ink-2); }
+        .org-tiles {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+        .org-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.62rem 0.65rem;
+            border-radius: 10px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--ink-2);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .org-tile:hover {
+            border-color: var(--line-2);
+            color: var(--ink);
+        }
+        [data-theme="light"] .org-tile {
+            background: var(--surface);
+        }
 
         /* ─── SECTIONS ─── */
         .section {
@@ -598,6 +620,7 @@
             .kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .kpi-item:nth-child(3) { border-right: none; }
             .kpi-item:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+            .org-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .impact-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .impact-card.featured, .impact-card.wide { grid-column: span 2; }
             .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -646,8 +669,10 @@
             .kpi-item:last-child { grid-column: 1 / -1; border-bottom: none; }
             .kpi-num { font-size: 1.32rem; }
 
-            .client-line { margin-top: 1.15rem; padding-top: 0.95rem; gap: 0.3rem; }
-            .organization-names { font-size: 0.88rem; line-height: 1.6; }
+            .org-section { margin-top: 1.25rem; padding-top: 1rem; }
+            .org-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .org-tile { padding: 0.52rem 0.5rem; font-size: 0.78rem; }
+            .org-tile:last-child { grid-column: 1 / -1; }
 
             .section { padding: 2.15rem 0; }
             .section-title { font-size: 1.55rem; }
@@ -675,11 +700,9 @@
             *, *::before, *::after { transition: none !important; }
         }
     </style>
-    <link rel="stylesheet" href="effects/vanta-waves.css">
 </head>
 <body>
 
-<div id="vanta-bg" aria-hidden="true"></div>
 <header class="navbar">
     <div class="container nav-inner">
         <a href="#top" class="brand-mark">Madhu Gollapudi</a>
@@ -786,18 +809,25 @@
             </div>
         </div>
 
-        <div class="client-line" aria-label="Organisations">
-            <span class="client-label">Organisations</span>
-            <p class="organization-names">
-                Capita plc · Mphasis (HP) · AIG Europe · HPS · LUMLEY Insurance Group · LIC India
-            </p>
-        </div>
-
-        <div class="client-line" aria-label="Clients">
-            <span class="client-label">Clients</span>
-            <p class="organization-names">
-                Prudential · Zurich · Aviva · Phoenix Life · Royal London · Friends Life · Lloyds · Amgen · Ministry of Justice
-            </p>
+        <div class="org-section" aria-label="Organization And Clients">
+            <h2 class="org-heading">Organization And Clients</h2>
+            <div class="org-tiles">
+                <div class="org-tile">Capita plc</div>
+                <div class="org-tile">Mphasis (HP)</div>
+                <div class="org-tile">AIG Europe</div>
+                <div class="org-tile">HPS</div>
+                <div class="org-tile">LUMLEY Insurance Group</div>
+                <div class="org-tile">LIC India</div>
+                <div class="org-tile">Prudential</div>
+                <div class="org-tile">Zurich</div>
+                <div class="org-tile">Aviva</div>
+                <div class="org-tile">Phoenix Life</div>
+                <div class="org-tile">Royal London</div>
+                <div class="org-tile">Friends Life</div>
+                <div class="org-tile">Lloyds</div>
+                <div class="org-tile">Amgen</div>
+                <div class="org-tile">Ministry of Justice</div>
+            </div>
         </div>
     </section>
 
@@ -1257,7 +1287,6 @@
         });
     });
 </script>
-<script type="module" src="effects/vanta-waves.js"></script>
 
 </body>
 </html>
