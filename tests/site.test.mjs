@@ -56,11 +56,11 @@ test('HTML anchors, assets, Sun/Moon toggle, and key content are valid', async (
         'AIG Europe',
         'Lloyds',
         'Ministry of Justice',
-        'Lumley Insurance Group',
+        'LUMLEY Insurance Group',
     ]) {
         assert.ok(html.includes(text), `Missing expected content: ${text}`);
     }
-    assert.equal([...html.matchAll(/class="m-bubble\b/g)].length, 15, 'Expected 15 bubbles forming the M');
+    assert.ok(!html.includes('m-lego-grid'), 'M bubble grid should be reverted');
 });
 
 test('Dark (#191512 / #82A8C5) and Light (Cappuccino) themes pass WCAG AA contrast', async () => {
@@ -90,6 +90,32 @@ test('Dark (#191512 / #82A8C5) and Light (Cappuccino) themes pass WCAG AA contra
         }
         assert.ok(contrastRatio(vars['--btn-ink'], vars['--btn-bg']) >= 4.5, `${name} button contrast < 4.5`);
     }
+});
+
+test('modular Vanta Waves files exist, pass WCAG AA contrast, and are served', async (t) => {
+    const css = await readFile(join(ROOT, 'effects/vanta-waves.css'), 'utf8');
+    const js = await readFile(join(ROOT, 'effects/vanta-waves.js'), 'utf8');
+    assert.ok(js.includes('VANTA.WAVES'), 'Expected VANTA.WAVES controller');
+
+    const dark = parseCssVars(css, /:root,\s*\[data-theme="dark"\]\s*\{([\s\S]*?)\n\s*\}/);
+    const light = parseCssVars(css, /\[data-theme="light"\]\s*\{([\s\S]*?)\n\s*\}/);
+    for (const [name, vars] of [['waves-dark', dark], ['waves-light', light]]) {
+        for (const key of ['--ink', '--ink-2', '--mute', '--accent']) {
+            assert.ok(contrastRatio(vars[key], vars['--bg']) >= 4.5, `${name} ${key} on --bg < 4.5`);
+        }
+        assert.ok(contrastRatio(vars['--btn-ink'], vars['--btn-bg']) >= 4.5, `${name} button contrast < 4.5`);
+    }
+
+    const srv = await startServer({ port: 0, host: '127.0.0.1' });
+    t.after(() => srv.close());
+
+    const cssRes = await fetch(`${srv.url}/effects/vanta-waves.css`);
+    assert.equal(cssRes.status, 200);
+    assert.match(cssRes.headers.get('content-type') || '', /text\/css/);
+
+    const jsRes = await fetch(`${srv.url}/effects/vanta-waves.js`);
+    assert.equal(jsRes.status, 200);
+    assert.match(jsRes.headers.get('content-type') || '', /text\/javascript/);
 });
 
 test('local dev server serves /, unnamed.jpg, and blocks path traversal', async (t) => {

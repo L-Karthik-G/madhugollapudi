@@ -295,14 +295,14 @@
             margin-top: 0.4rem;
         }
 
-        .client-section {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
+        .client-line {
+            margin-top: 1.5rem;
+            padding-top: 1.15rem;
             border-top: 1px solid var(--line);
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.1rem;
+            flex-wrap: wrap;
+            gap: 0.45rem 1.5rem;
+            align-items: baseline;
         }
         .client-label {
             font-family: var(--mono);
@@ -311,59 +311,9 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--accent);
+            min-width: 118px;
         }
-        .m-lego-grid {
-            width: 100%;
-            max-width: 920px;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.55rem;
-            align-items: center;
-        }
-        .m-bubble {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            min-height: 36px;
-            padding: 0.42rem 0.5rem;
-            border-radius: 999px;
-            background: var(--bg-2);
-            border: 1px solid var(--line);
-            font-size: 0.8rem;
-            font-weight: 500;
-            line-height: 1.2;
-            color: var(--ink-2);
-            transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-        }
-        .m-bubble.is-key {
-            border-color: var(--line-2);
-            color: var(--ink);
-        }
-        .m-bubble:hover {
-            border-color: var(--accent);
-            color: var(--ink);
-            transform: translateY(-1px);
-        }
-        [data-theme="light"] .m-bubble {
-            background: var(--surface);
-        }
-        /* Explicit 6x5 symmetrical Lego 'M' coordinates (15 bubbles) */
-        .m-r1c1 { grid-row: 1; grid-column: 1; }
-        .m-r1c5 { grid-row: 1; grid-column: 5; }
-        .m-r2c1 { grid-row: 2; grid-column: 1; }
-        .m-r2c2 { grid-row: 2; grid-column: 2; }
-        .m-r2c4 { grid-row: 2; grid-column: 4; }
-        .m-r2c5 { grid-row: 2; grid-column: 5; }
-        .m-r3c1 { grid-row: 3; grid-column: 1; }
-        .m-r3c3 { grid-row: 3; grid-column: 3; }
-        .m-r3c5 { grid-row: 3; grid-column: 5; }
-        .m-r4c1 { grid-row: 4; grid-column: 1; }
-        .m-r4c5 { grid-row: 4; grid-column: 5; }
-        .m-r5c1 { grid-row: 5; grid-column: 1; }
-        .m-r5c5 { grid-row: 5; grid-column: 5; }
-        .m-r6c1 { grid-row: 6; grid-column: 1; }
-        .m-r6c5 { grid-row: 6; grid-column: 5; }
+        .organization-names { font-size: 0.94rem; color: var(--ink-2); }
 
         /* ─── SECTIONS ─── */
         .section {
@@ -696,14 +646,8 @@
             .kpi-item:last-child { grid-column: 1 / -1; border-bottom: none; }
             .kpi-num { font-size: 1.32rem; }
 
-            .client-section { margin-top: 1.35rem; padding-top: 1.1rem; gap: 0.85rem; }
-            .m-lego-grid { gap: 0.28rem; }
-            .m-bubble {
-                min-height: 30px;
-                padding: 0.26rem 0.22rem;
-                font-size: 0.62rem;
-                line-height: 1.12;
-            }
+            .client-line { margin-top: 1.15rem; padding-top: 0.95rem; gap: 0.3rem; }
+            .organization-names { font-size: 0.88rem; line-height: 1.6; }
 
             .section { padding: 2.15rem 0; }
             .section-title { font-size: 1.55rem; }
@@ -731,9 +675,11 @@
             *, *::before, *::after { transition: none !important; }
         }
     </style>
+    <link rel="stylesheet" href="effects/vanta-waves.css">
 </head>
 <body>
 
+<div id="vanta-bg" aria-hidden="true"></div>
 <header class="navbar">
     <div class="container nav-inner">
         <a href="#top" class="brand-mark">Madhu Gollapudi</a>
@@ -840,25 +786,18 @@
             </div>
         </div>
 
-        <div class="client-section" aria-label="Organisations and clients">
-            <span class="client-label">Organisations &amp; Clients</span>
-            <div class="m-lego-grid">
-                <span class="m-bubble is-key m-r1c1">Capita plc</span>
-                <span class="m-bubble m-r1c5">Prudential</span>
-                <span class="m-bubble is-key m-r2c1">Mphasis (HP)</span>
-                <span class="m-bubble is-key m-r2c2">AIG Europe</span>
-                <span class="m-bubble m-r2c4">Zurich</span>
-                <span class="m-bubble m-r2c5">Aviva</span>
-                <span class="m-bubble m-r3c1">Phoenix Life</span>
-                <span class="m-bubble m-r3c3">Royal London</span>
-                <span class="m-bubble m-r3c5">Friends Life</span>
-                <span class="m-bubble is-key m-r4c1">HPS</span>
-                <span class="m-bubble m-r4c5">Lloyds</span>
-                <span class="m-bubble m-r5c1">Amgen</span>
-                <span class="m-bubble is-key m-r5c5">LIC India</span>
-                <span class="m-bubble is-key m-r6c1">Lumley Insurance Group</span>
-                <span class="m-bubble m-r6c5">Ministry of Justice</span>
-            </div>
+        <div class="client-line" aria-label="Organisations">
+            <span class="client-label">Organisations</span>
+            <p class="organization-names">
+                Capita plc · Mphasis (HP) · AIG Europe · HPS · LUMLEY Insurance Group · LIC India
+            </p>
+        </div>
+
+        <div class="client-line" aria-label="Clients">
+            <span class="client-label">Clients</span>
+            <p class="organization-names">
+                Prudential · Zurich · Aviva · Phoenix Life · Royal London · Friends Life · Lloyds · Amgen · Ministry of Justice
+            </p>
         </div>
     </section>
 
@@ -1318,6 +1257,7 @@
         });
     });
 </script>
+<script type="module" src="effects/vanta-waves.js"></script>
 
 </body>
 </html>
