@@ -57,8 +57,8 @@ test('Dark (#191512 / #82A8C5) and Light (Cappuccino) themes pass WCAG AA contra
     const light = parseCssVars(html, /\[data-theme="light"\]\s*\{([\s\S]*?)\n\s*\}/);
 
     assert.equal(dark['--bg'], '#191512');
-    assert.equal(dark['--bg-2'], '#242321');
-    assert.equal(dark['--surface'], '#343331');
+    assert.equal(dark['--bg-2'], '#1d1916');
+    assert.equal(dark['--surface'], '#231f1c');
     assert.equal(dark['--ink'], '#f0efed');
     assert.equal(dark['--accent'], '#82a8c5');
     assert.equal(dark['--mute'], '#aaa7a2');
