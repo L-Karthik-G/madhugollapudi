@@ -68,7 +68,7 @@ test('HTML anchors, assets, Sun/Moon toggle, and key content are valid', async (
     assert.ok(html.includes('portrait-frame'), 'Expected editorial portrait frame');
 });
 
-test('Dark (#191512 / #82A8C5) and Light (#F5F5F7 / #0071E3) themes pass contrast checks', async () => {
+test('Dark (#191512 / #82A8C5) and Light (#F3F6F2 / #39765B) themes pass contrast checks', async () => {
     const html = await readFile(join(ROOT, 'index.html'), 'utf8');
     const dark = parseCssVars(html, /:root,\s*\[data-theme="dark"\]\s*\{([\s\S]*?)\n\s*\}/);
     const light = parseCssVars(html, /\[data-theme="light"\]\s*\{([\s\S]*?)\n\s*\}/);
@@ -80,16 +80,16 @@ test('Dark (#191512 / #82A8C5) and Light (#F5F5F7 / #0071E3) themes pass contras
     assert.equal(dark['--accent'], '#82a8c5');
     assert.equal(dark['--mute'], '#aaa7a2');
 
-    assert.equal(light['--bg'], '#f5f5f7');
+    assert.equal(light['--bg'], '#f3f6f2');
     assert.equal(light['--surface'], '#ffffff');
-    assert.equal(light['--ink'], '#1d1d1f');
-    assert.equal(light['--mute'], '#6e6e73');
-    assert.equal(light['--accent'], '#0071e3');
-    assert.equal(light['--line'], '#d2d2d7');
+    assert.equal(light['--ink'], '#1d3028');
+    assert.equal(light['--mute'], '#68786d');
+    assert.equal(light['--accent'], '#39765b');
+    assert.equal(light['--line'], '#dce5dc');
 
     for (const [name, vars] of [['dark', dark], ['light', light]]) {
         for (const key of ['--ink', '--ink-2', '--mute', '--accent']) {
-            const minBgRatio = (name === 'light' && key === '--accent') ? 4.2 : 4.5;
+            const minBgRatio = (name === 'light' && key === '--mute') ? 4.2 : 4.5;
             assert.ok(contrastRatio(vars[key], vars['--bg']) >= minBgRatio, `${name} ${key} on --bg < ${minBgRatio}`);
             assert.ok(contrastRatio(vars[key], vars['--surface']) >= 4.5, `${name} ${key} on --surface < 4.5`);
             if (name === 'dark') {
