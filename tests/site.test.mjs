@@ -51,15 +51,17 @@ test('HTML anchors, assets, Sun/Moon toggle, and key content are valid', async (
     }
 });
 
-test('Dark (Obsidian & Copper) and Light (Cappuccino) themes pass WCAG AA contrast', async () => {
+test('Dark (#191512 / #82A8C5) and Light (Cappuccino) themes pass WCAG AA contrast', async () => {
     const html = await readFile(join(ROOT, 'index.html'), 'utf8');
     const dark = parseCssVars(html, /:root,\s*\[data-theme="dark"\]\s*\{([\s\S]*?)\n\s*\}/);
     const light = parseCssVars(html, /\[data-theme="light"\]\s*\{([\s\S]*?)\n\s*\}/);
 
-    assert.equal(dark['--bg'], '#171717');
-    assert.equal(dark['--surface'], '#292522');
-    assert.equal(dark['--ink'], '#f5f1ea');
-    assert.equal(dark['--accent'], '#d99a68');
+    assert.equal(dark['--bg'], '#191512');
+    assert.equal(dark['--bg-2'], '#242321');
+    assert.equal(dark['--surface'], '#343331');
+    assert.equal(dark['--ink'], '#f0efed');
+    assert.equal(dark['--accent'], '#82a8c5');
+    assert.equal(dark['--mute'], '#aaa7a2');
 
     assert.equal(light['--bg'], '#f4ebe1');
     assert.equal(light['--surface'], '#fdf8f2');
@@ -70,6 +72,9 @@ test('Dark (Obsidian & Copper) and Light (Cappuccino) themes pass WCAG AA contra
         for (const key of ['--ink', '--ink-2', '--mute', '--accent']) {
             assert.ok(contrastRatio(vars[key], vars['--bg']) >= 4.5, `${name} ${key} on --bg < 4.5`);
             assert.ok(contrastRatio(vars[key], vars['--surface']) >= 4.5, `${name} ${key} on --surface < 4.5`);
+            if (name === 'dark') {
+                assert.ok(contrastRatio(vars[key], vars['--bg-2']) >= 4.5, `${name} ${key} on --bg-2 < 4.5`);
+            }
         }
         assert.ok(contrastRatio(vars['--btn-ink'], vars['--btn-bg']) >= 4.5, `${name} button contrast < 4.5`);
     }
