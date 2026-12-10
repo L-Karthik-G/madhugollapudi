@@ -304,33 +304,38 @@
             font-family: var(--mono);
             font-size: 0.72rem;
             font-weight: 600;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
+            text-align: center;
             color: var(--accent);
-            margin-bottom: 0.85rem;
+            margin-bottom: 1rem;
         }
         .org-tiles {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem 0.65rem;
+            max-width: 560px;
+            margin: 0 auto;
         }
         .org-tile {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 0.62rem 0.65rem;
-            border-radius: 10px;
+            white-space: nowrap;
+            padding: 0.48rem 1.05rem;
+            border-radius: 999px;
             background: var(--bg-2);
-            border: 1px solid var(--line);
-            font-size: 0.84rem;
+            border: 1px solid var(--line-2);
+            font-size: 0.86rem;
             font-weight: 500;
             line-height: 1.25;
             color: var(--ink-2);
             transition: border-color 0.15s ease, color 0.15s ease;
         }
         .org-tile:hover {
-            border-color: var(--line-2);
+            border-color: var(--accent);
             color: var(--ink);
         }
         [data-theme="light"] .org-tile {
@@ -620,7 +625,6 @@
             .kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .kpi-item:nth-child(3) { border-right: none; }
             .kpi-item:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
-            .org-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .impact-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .impact-card.featured, .impact-card.wide { grid-column: span 2; }
             .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -683,9 +687,8 @@
             .kpi-num { font-size: 1.32rem; }
 
             .org-section { margin-top: 1.25rem; padding-top: 1rem; }
-            .org-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
-            .org-tile { padding: 0.52rem 0.5rem; font-size: 0.78rem; }
-            .org-tile:last-child { grid-column: 1 / -1; }
+            .org-tiles { gap: 0.45rem 0.5rem; }
+            .org-tile { padding: 0.42rem 0.88rem; font-size: 0.8rem; }
 
             .section { padding: 2.15rem 0; }
             .section-title { font-size: 1.55rem; }
