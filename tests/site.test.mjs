@@ -46,9 +46,21 @@ test('HTML anchors, assets, Sun/Moon toggle, and key content are valid', async (
     assert.ok(html.includes('theme-icon-sun') && html.includes('theme-icon-moon'), 'Sun/Moon icons required');
     assert.ok(!/4f8ef7|79,\s*142,\s*247|167,\s*139,\s*250/i.test(html), 'No leftover template blue/purple');
 
-    for (const text of ['Madhusudhana Rao Gollapudi', 'US$500M+', '25 → 1,800+', '£750M+', 'Capita plc', 'Mphasis']) {
+    for (const text of [
+        'Madhusudhana Rao Gollapudi',
+        'US$500M+',
+        '25 → 1,800+',
+        '£750M+',
+        'Capita plc',
+        'Mphasis (HP)',
+        'AIG Europe',
+        'Lloyds',
+        'Ministry of Justice',
+        'Lumley Insurance Group',
+    ]) {
         assert.ok(html.includes(text), `Missing expected content: ${text}`);
     }
+    assert.equal([...html.matchAll(/class="m-bubble\b/g)].length, 15, 'Expected 15 bubbles forming the M');
 });
 
 test('Dark (#191512 / #82A8C5) and Light (Cappuccino) themes pass WCAG AA contrast', async () => {
