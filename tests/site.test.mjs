@@ -42,6 +42,7 @@ test('HTML anchors, assets, Sun/Moon toggle, and key content are valid', async (
     }
 
     assert.ok(!html.includes('Technology &amp; Engineering Executive</span>'), 'Top hero pill should be removed');
+    assert.ok(!html.includes('class="monogram"'), 'Top MG box should be removed');
     assert.ok(html.includes('theme-icon-sun') && html.includes('theme-icon-moon'), 'Sun/Moon icons required');
     assert.ok(!/4f8ef7|79,\s*142,\s*247|167,\s*139,\s*250/i.test(html), 'No leftover template blue/purple');
 
