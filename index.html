@@ -74,7 +74,7 @@
             --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.08);
         }
 
-        html { scroll-behavior: smooth; font-size: 16px; overscroll-behavior-y: none; }
+        html { font-size: 16px; overscroll-behavior-y: none; }
 
         body {
             font-family: var(--sans);
@@ -1481,19 +1481,20 @@
                 return;
             }
             cancelScrollAnim();
+            target.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-revealed'));
             const navHeight = document.querySelector('.navbar')?.offsetHeight || 64;
             const startY = window.scrollY;
             const targetY = href === '#top'
                 ? 0
                 : Math.max(0, target.getBoundingClientRect().top + startY - navHeight - 8);
             const dist = targetY - startY;
-            const duration = Math.min(820, Math.max(460, Math.abs(dist) * 0.45));
+            const duration = Math.min(540, Math.max(280, Math.abs(dist) * 0.24));
             const startTime = performance.now();
-            const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
             const step = (now) => {
                 const progress = Math.min(1, (now - startTime) / duration);
-                window.scrollTo(0, startY + dist * easeInOutCubic(progress));
+                window.scrollTo({ top: startY + dist * easeOutQuart(progress), left: 0, behavior: 'instant' });
                 if (progress < 1) {
                     scrollAnim = requestAnimationFrame(step);
                 } else {
@@ -1576,19 +1577,14 @@
             ticking = false;
             const vh = window.innerHeight || 800;
 
-            // Ensure cards scrolled into/above viewport reveal cleanly on fast jumps
-            for (const el of allRevealEls) {
-                if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < vh * 0.95) {
-                    el.classList.add('is-revealed');
-                }
-            }
-
             // Subtle scroll-linked depth on portrait inside its overflow frame
             if (portraitCard && portraitImg) {
                 const rect = portraitCard.getBoundingClientRect();
-                const t = Math.max(0, Math.min(1, (140 - rect.top) / (rect.height + 240)));
-                portraitImg.style.setProperty('--portrait-scale', (1 + t * 0.045).toFixed(4));
-                portraitImg.style.setProperty('--portrait-y', `${(-t * 8).toFixed(2)}px`);
+                if (rect.bottom > 0 && rect.top < vh) {
+                    const t = Math.max(0, Math.min(1, (140 - rect.top) / (rect.height + 240)));
+                    portraitImg.style.setProperty('--portrait-scale', (1 + t * 0.045).toFixed(4));
+                    portraitImg.style.setProperty('--portrait-y', `${(-t * 8).toFixed(2)}px`);
+                }
             }
 
             // Update sticky career chapter closest to upper-middle reading band
