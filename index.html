@@ -71,7 +71,7 @@
             --shadow: 0 10px 28px -12px rgba(59, 38, 24, 0.14);
         }
 
-        html { scroll-behavior: smooth; font-size: 16px; }
+        html { scroll-behavior: smooth; font-size: 16px; overscroll-behavior-y: none; }
 
         body {
             font-family: var(--sans);
@@ -299,8 +299,7 @@
 
         .org-section {
             margin-top: 1.75rem;
-            padding-top: 1.35rem;
-            border-top: 1px solid var(--line);
+            padding-top: 1rem;
         }
         .org-heading {
             font-family: var(--mono);
@@ -346,8 +345,7 @@
 
         /* ─── SECTIONS ─── */
         .section {
-            padding: clamp(3rem, 5.5vw, 4.5rem) 0;
-            border-top: 1px solid var(--line);
+            padding: clamp(2.75rem, 5vw, 4.25rem) 0;
             scroll-margin-top: 4.5rem;
         }
         .section-eyebrow {
@@ -571,8 +569,7 @@
         .contact-banner p { font-size: 1.02rem; color: var(--ink-2); max-width: 56ch; }
 
         .site-footer {
-            padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
-            border-top: 1px solid var(--line);
+            padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -1300,6 +1297,54 @@
             insightItems.forEach(item => {
                 item.hidden = filter !== 'all' && item.dataset.kind !== filter;
             });
+        });
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let scrollAnim = 0;
+    const cancelScrollAnim = () => {
+        if (scrollAnim) {
+            cancelAnimationFrame(scrollAnim);
+            scrollAnim = 0;
+        }
+    };
+    window.addEventListener('wheel', cancelScrollAnim, { passive: true });
+    window.addEventListener('touchstart', cancelScrollAnim, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+            e.preventDefault();
+            if (reduceMotion.matches) {
+                target.scrollIntoView({ behavior: 'auto' });
+                history.replaceState(null, '', href);
+                return;
+            }
+            cancelScrollAnim();
+            const navHeight = document.querySelector('.navbar')?.offsetHeight || 64;
+            const startY = window.scrollY;
+            const targetY = href === '#top'
+                ? 0
+                : Math.max(0, target.getBoundingClientRect().top + startY - navHeight - 8);
+            const dist = targetY - startY;
+            const duration = Math.min(820, Math.max(460, Math.abs(dist) * 0.45));
+            const startTime = performance.now();
+            const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+            const step = (now) => {
+                const progress = Math.min(1, (now - startTime) / duration);
+                window.scrollTo(0, startY + dist * easeInOutCubic(progress));
+                if (progress < 1) {
+                    scrollAnim = requestAnimationFrame(step);
+                } else {
+                    scrollAnim = 0;
+                    history.replaceState(null, '', href);
+                }
+            };
+            scrollAnim = requestAnimationFrame(step);
         });
     });
 </script>
