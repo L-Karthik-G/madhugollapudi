@@ -24,15 +24,10 @@
         })();
     </script>
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root,
         [data-theme="dark"] {
-            /* Obsidian & Burnished Copper */
             --bg: #171717;
             --bg-2: #1f1c19;
             --surface: #292522;
@@ -41,26 +36,21 @@
             --ink-2: #DDD6CC;
             --mute: #A99B8B;
             --accent: #D99A68;
-            --accent-hover: #e5ad80;
             --accent-soft: rgba(217, 154, 104, 0.14);
-            --line: rgba(245, 241, 234, 0.10);
+            --line: rgba(245, 241, 234, 0.11);
             --line-2: rgba(217, 154, 104, 0.28);
             --btn-bg: #D99A68;
             --btn-ink: #171717;
             --btn-hover: #e5ad80;
-            --focus: #D99A68;
-            --nav-bg: rgba(23, 23, 23, 0.86);
-            --card-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
-            --hero-glow: radial-gradient(760px circle at 18% 12%, rgba(217, 154, 104, 0.11), transparent 62%);
+            --nav-bg: rgba(23, 23, 23, 0.88);
+            --shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
             --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
             --radius: 14px;
-            --ease: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         [data-theme="light"] {
-            /* Cappuccino Scheme (from karthikgollapudi.com) */
             --bg: #f4ebe1;
             --bg-2: #eadbc8;
             --surface: #fdf8f2;
@@ -69,129 +59,89 @@
             --ink-2: #362519;
             --mute: #7c5e48;
             --accent: #6f4e37;
-            --accent-hover: #543927;
             --accent-soft: rgba(111, 78, 55, 0.10);
             --line: rgba(111, 78, 55, 0.16);
             --line-2: rgba(111, 78, 55, 0.30);
             --btn-bg: #6f4e37;
             --btn-ink: #fdf8f3;
             --btn-hover: #543927;
-            --focus: #6f4e37;
-            --nav-bg: rgba(244, 235, 225, 0.88);
-            --card-shadow: 0 12px 32px -12px rgba(59, 38, 24, 0.18);
-            --hero-glow: radial-gradient(760px circle at 18% 12%, rgba(166, 123, 91, 0.16), transparent 62%);
+            --nav-bg: rgba(244, 235, 225, 0.90);
+            --shadow: 0 12px 32px -12px rgba(59, 38, 24, 0.16);
         }
 
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
+        html { scroll-behavior: smooth; font-size: 16px; }
 
         body {
             font-family: var(--sans);
-            background-color: var(--bg);
-            background-image: var(--hero-glow);
-            background-repeat: no-repeat;
+            background: var(--bg);
             color: var(--ink);
             line-height: 1.68;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         a { color: inherit; }
 
         :focus-visible {
-            outline: 2px solid var(--focus);
+            outline: 2px solid var(--accent);
             outline-offset: 3px;
             border-radius: 6px;
         }
 
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            background: var(--btn-bg);
-            color: var(--btn-ink);
-            padding: 0.65rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 700;
-            z-index: 300;
-        }
-        .skip-link:focus { left: 1rem; top: 1rem; }
-
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: var(--accent);
-            z-index: 250;
-            pointer-events: none;
-            transition: width 0.08s linear;
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 4vw, 2.5rem);
         }
 
-        /* ─── SLIM STICKY NAVBAR ─── */
+        /* ─── NAVBAR ─── */
         .navbar {
             position: sticky;
             top: 0;
-            z-index: 150;
+            z-index: 100;
             background: var(--nav-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--line);
         }
         .nav-inner {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0.85rem clamp(1.25rem, 4vw, 2.5rem);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.25rem;
+            gap: 1rem;
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
         }
         .brand-mark {
             display: inline-flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.65rem;
             text-decoration: none;
+            font-family: var(--display);
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             white-space: nowrap;
         }
         .monogram {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             background: var(--accent-soft);
             border: 1px solid var(--line-2);
-            font-family: var(--display);
-            font-size: 0.88rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
+            font-size: 0.85rem;
             color: var(--accent);
-            flex-shrink: 0;
         }
-        .brand-name {
-            font-family: var(--display);
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-        }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
+        .nav-right { display: flex; align-items: center; gap: 0.35rem; }
         .nav-links {
             display: flex;
             align-items: center;
             list-style: none;
-            gap: 0.25rem;
+            gap: 0.2rem;
             margin-right: 0.5rem;
         }
         .nav-links a {
@@ -199,18 +149,13 @@
             font-weight: 500;
             color: var(--mute);
             text-decoration: none;
-            padding: 0.42rem 0.78rem;
+            padding: 0.4rem 0.72rem;
             border-radius: 8px;
-            transition: color 0.18s ease, background-color 0.18s ease;
+            transition: color 0.15s ease, background-color 0.15s ease;
         }
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--ink);
-            background: var(--accent-soft);
-        }
+        .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
 
-        /* Sun / Moon icon-only toggle */
-        .theme-toggle-btn {
+        .icon-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -221,122 +166,37 @@
             border: 1px solid var(--line);
             color: var(--ink);
             cursor: pointer;
-            flex-shrink: 0;
-            transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease);
+            transition: border-color 0.15s ease, color 0.15s ease;
         }
-        .theme-toggle-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: var(--surface-hover);
-            transform: translateY(-1px);
-        }
-        .theme-toggle-btn svg {
-            width: 20px;
-            height: 20px;
-        }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .icon-btn svg { width: 20px; height: 20px; }
         .hidden { display: none !important; }
-
-        .mobile-menu-btn {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            color: var(--ink);
-            cursor: pointer;
-        }
-
-        /* ─── CONTAINER & SECTIONS ─── */
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-        }
-        .section {
-            padding: clamp(3.25rem, 6vw, 4.75rem) 0;
-            border-top: 1px solid var(--line);
-            scroll-margin-top: 4.5rem;
-        }
-        .section-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            font-weight: 600;
-            letter-spacing: 0.11em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
-        }
-        .section-title {
-            font-family: var(--display);
-            font-size: clamp(1.9rem, 3.3vw, 2.6rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.12;
-            color: var(--ink);
-            margin-bottom: 0.75rem;
-        }
-        .section-lead {
-            font-size: 1.05rem;
-            color: var(--ink-2);
-            max-width: 64ch;
-            line-height: 1.7;
-            margin-bottom: 2.25rem;
-        }
+        .mobile-menu-btn { display: none; }
 
         /* ─── HERO ─── */
-        .hero-section {
-            padding: clamp(2.75rem, 5vw, 4.25rem) 0 clamp(3rem, 5vw, 4rem);
-            scroll-margin-top: 4.5rem;
+        .hero {
+            padding: clamp(2.75rem, 5vw, 4.25rem) 0 clamp(2.5rem, 4vw, 3.5rem);
         }
         .hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+            grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
             gap: clamp(2rem, 4.5vw, 4rem);
             align-items: center;
         }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.38rem 0.9rem;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            border: 1px solid var(--line-2);
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1.25rem;
-        }
-        .hero-badge-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        h1.hero-headline {
+        h1 {
             font-family: var(--display);
-            font-size: clamp(2.55rem, 4.8vw, 4.1rem);
+            font-size: clamp(2.5rem, 4.8vw, 4rem);
             font-weight: 700;
             line-height: 1.04;
             letter-spacing: -0.03em;
-            color: var(--ink);
-            margin-bottom: 1rem;
+            margin-bottom: 0.95rem;
         }
         .hero-positioning {
             font-family: var(--display);
-            font-size: clamp(1.12rem, 2vw, 1.35rem);
+            font-size: clamp(1.1rem, 1.9vw, 1.32rem);
             font-weight: 600;
             color: var(--accent);
-            line-height: 1.38;
+            line-height: 1.4;
             margin-bottom: 1.1rem;
         }
         .hero-bio {
@@ -356,156 +216,95 @@
             margin-bottom: 1.85rem;
             max-width: 62ch;
         }
-        .hero-ctas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-            align-items: center;
-        }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.82rem 1.55rem;
+            gap: 0.45rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 10px;
             font-family: var(--display);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 700;
             text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-primary {
-            background: var(--btn-bg);
-            color: var(--btn-ink);
-            border: 1px solid var(--btn-bg);
-            box-shadow: var(--card-shadow);
-        }
-        .btn-primary:hover {
-            background: var(--btn-hover);
-            border-color: var(--btn-hover);
-            transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: var(--surface);
-            color: var(--ink);
-            border: 1px solid var(--line-2);
-        }
-        .btn-secondary:hover {
-            border-color: var(--accent);
-            background: var(--surface-hover);
-            transform: translateY(-2px);
-        }
+        .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border: 1px solid var(--btn-bg); }
+        .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); transform: translateY(-1px); }
+        .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+        .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
 
-        /* Portrait card */
         .portrait-card {
             background: var(--surface);
             border: 1px solid var(--line-2);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: var(--card-shadow);
-            max-width: 390px;
+            box-shadow: var(--shadow);
+            max-width: 370px;
             justify-self: end;
             width: 100%;
         }
-        .portrait-img-wrap {
-            aspect-ratio: 4 / 4.25;
-            overflow: hidden;
-            background: var(--bg-2);
-            border-bottom: 1px solid var(--line);
-        }
-        .portrait-img-wrap img {
+        .portrait-card img {
             width: 100%;
-            height: 100%;
+            aspect-ratio: 4 / 4.2;
             object-fit: cover;
             object-position: top center;
             display: block;
+            border-bottom: 1px solid var(--line);
         }
         .portrait-caption {
-            padding: 1.1rem 1.3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
+            padding: 1rem 1.2rem;
         }
-        .portrait-name {
-            font-family: var(--display);
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--ink);
-        }
-        .portrait-role {
-            font-size: 0.84rem;
-            color: var(--mute);
-            margin-top: 0.15rem;
-        }
-        .portrait-badge {
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px solid var(--line-2);
-            border-radius: 999px;
-            padding: 0.28rem 0.65rem;
-            white-space: nowrap;
-        }
+        .portrait-name { font-family: var(--display); font-weight: 700; font-size: 0.98rem; }
+        .portrait-role { font-size: 0.84rem; color: var(--mute); margin-top: 0.12rem; }
 
-        /* ─── MARKETABLE KPI STRIP ─── */
-        .kpi-strip {
+        /* ─── UNIFIED KPI BAR (1 container instead of 5 boxes) ─── */
+        .kpi-bar {
             margin-top: 2.75rem;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.9rem;
-        }
-        .kpi-card {
             background: var(--surface);
             border: 1px solid var(--line);
             border-top: 2px solid var(--accent);
             border-radius: var(--radius);
-            padding: 1.15rem 1.15rem 1.05rem;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.2s var(--ease), border-color 0.2s ease;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
         }
-        .kpi-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
+        .kpi-item {
+            padding: 1.15rem 1.1rem;
+            border-right: 1px solid var(--line);
         }
+        .kpi-item:last-child { border-right: none; }
         .kpi-num {
             display: block;
             font-family: var(--display);
-            font-size: clamp(1.32rem, 1.85vw, 1.78rem);
+            font-size: clamp(1.32rem, 1.85vw, 1.75rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            color: var(--ink);
             line-height: 1.1;
             white-space: nowrap;
         }
         .kpi-label {
             display: block;
             font-family: var(--mono);
-            font-size: 0.71rem;
-            font-weight: 500;
+            font-size: 0.7rem;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--mute);
-            margin-top: 0.45rem;
-            line-height: 1.35;
+            margin-top: 0.4rem;
         }
 
-        /* ─── CLIENT RIBBON ─── */
-        .client-ribbon {
-            padding: 1.5rem 0;
+        /* ─── CLIENT LINE (no mini boxes) ─── */
+        .client-line {
+            margin-top: 1.75rem;
+            padding-top: 1.25rem;
             border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem 1.5rem;
+            gap: 0.5rem 1.5rem;
+            align-items: baseline;
         }
-        .client-ribbon-label {
+        .client-label {
             font-family: var(--mono);
             font-size: 0.72rem;
             font-weight: 600;
@@ -514,52 +313,60 @@
             color: var(--accent);
             white-space: nowrap;
         }
-        .client-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            flex: 1;
+        .client-names { font-size: 0.94rem; color: var(--ink-2); }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            padding: clamp(3rem, 5.5vw, 4.5rem) 0;
+            border-top: 1px solid var(--line);
+            scroll-margin-top: 4.5rem;
         }
-        .client-pill {
-            font-size: 0.84rem;
-            font-weight: 500;
+        .section-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.55rem;
+        }
+        .section-title {
+            font-family: var(--display);
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+            margin-bottom: 0.65rem;
+        }
+        .section-lead {
+            font-size: 1.04rem;
             color: var(--ink-2);
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.3rem 0.72rem;
+            max-width: 64ch;
+            margin-bottom: 2.1rem;
         }
 
-        /* ─── IMPACT & VENTURES BENTO GRID ─── */
+        /* ─── IMPACT BENTO ─── */
         .impact-bento {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.15rem;
+            gap: 1.1rem;
         }
         .impact-card {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 1.5rem;
-            box-shadow: var(--card-shadow);
+            padding: 1.45rem;
+            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
-            transition: transform 0.2s var(--ease), border-color 0.2s ease;
-        }
-        .impact-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--line-2);
+            gap: 0.55rem;
         }
         .impact-card.featured {
             grid-column: span 2;
-            background: linear-gradient(135deg, var(--surface) 0%, var(--bg-2) 100%);
-            border: 1px solid var(--line-2);
+            border-color: var(--line-2);
             border-left: 4px solid var(--accent);
         }
-        .impact-card.wide {
-            grid-column: span 2;
-        }
+        .impact-card.wide { grid-column: span 2; }
         .impact-top {
             display: flex;
             justify-content: space-between;
@@ -569,7 +376,7 @@
         }
         .impact-metric {
             font-family: var(--display);
-            font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+            font-size: clamp(1.6rem, 2.4vw, 2.15rem);
             font-weight: 700;
             letter-spacing: -0.03em;
             color: var(--accent);
@@ -583,63 +390,33 @@
             text-transform: uppercase;
             color: var(--mute);
         }
-        .impact-title {
-            font-family: var(--display);
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.25;
-        }
-        .impact-desc {
-            font-size: 0.96rem;
-            color: var(--ink-2);
-            line-height: 1.66;
-        }
+        .impact-title { font-family: var(--display); font-size: 1.14rem; font-weight: 700; }
+        .impact-desc { font-size: 0.96rem; color: var(--ink-2); line-height: 1.65; }
         .impact-link {
             margin-top: auto;
-            padding-top: 0.35rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
+            padding-top: 0.3rem;
             font-family: var(--mono);
             font-size: 0.78rem;
             font-weight: 600;
             color: var(--accent);
             text-decoration: none;
         }
-        .impact-link:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
+        .impact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-        /* ─── ABOUT / EXECUTIVE PROFILE & REACH ─── */
-        .about-columns {
+        /* ─── ABOUT & REACH (open typographic columns, no boxes) ─── */
+        .two-col {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
-            margin-bottom: 2.25rem;
+            gap: 2rem 3rem;
         }
-        .about-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.6rem;
-            box-shadow: var(--card-shadow);
-        }
-        .about-card p {
-            font-size: 1rem;
-            color: var(--ink-2);
-            line-height: 1.72;
-        }
-        .reach-panel {
+        .prose p { font-size: 1.02rem; color: var(--ink-2); line-height: 1.72; }
+        .reach-split {
+            margin-top: 2.25rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-            gap: 2rem;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.6rem;
-            box-shadow: var(--card-shadow);
+            gap: 2rem 3rem;
         }
         .sub-heading {
             font-family: var(--mono);
@@ -648,194 +425,66 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 0.9rem;
-        }
-        .geo-list {
-            display: flex;
-            flex-direction: column;
+            margin-bottom: 0.85rem;
         }
         .geo-item {
             display: grid;
             grid-template-columns: 118px minmax(0, 1fr);
-            gap: 0.6rem 1rem;
+            gap: 0.5rem 1rem;
             padding: 0.65rem 0;
             border-top: 1px solid var(--line);
             align-items: baseline;
         }
         .geo-item:last-child { border-bottom: 1px solid var(--line); }
-        .geo-region {
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--ink);
-            text-transform: uppercase;
-        }
-        .geo-places {
-            font-size: 0.94rem;
-            color: var(--ink-2);
-        }
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
-        .tag-chip {
-            font-size: 0.84rem;
-            font-weight: 500;
-            color: var(--ink-2);
-            background: var(--bg-2);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.34rem 0.72rem;
-        }
+        .geo-region { font-family: var(--mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; }
+        .geo-places { font-size: 0.95rem; color: var(--ink-2); }
+        .industries-text { font-size: 0.98rem; color: var(--ink-2); line-height: 1.8; }
 
-        /* ─── LEADERSHIP DISCIPLINES ─── */
+        /* ─── LEADERSHIP (open 3-col hairline grid, no boxes) ─── */
         .leadership-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.15rem;
+            gap: 1.75rem 2.25rem;
         }
-        .discipline-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.45rem;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.2s var(--ease), border-color 0.2s ease;
+        .discipline {
+            padding-top: 1rem;
+            border-top: 1px solid var(--line-2);
         }
-        .discipline-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--line-2);
-        }
-        .discipline-num {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 0.45rem;
-        }
-        .discipline-name {
-            font-family: var(--display);
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.45rem;
-        }
-        .discipline-desc {
-            font-size: 0.95rem;
-            color: var(--ink-2);
-            line-height: 1.65;
-        }
+        .discipline-num { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--accent); margin-bottom: 0.35rem; }
+        .discipline-name { font-family: var(--display); font-size: 1.16rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .discipline-desc { font-size: 0.95rem; color: var(--ink-2); line-height: 1.65; }
 
-        /* ─── EXPERIENCE TIMELINE ─── */
-        .exp-timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 1.15rem;
-        }
-        .exp-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.6rem;
-            box-shadow: var(--card-shadow);
-        }
-        .exp-head {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.75rem 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .exp-role {
-            font-family: var(--display);
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.3;
-        }
-        .exp-period {
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px solid var(--line-2);
-            border-radius: 999px;
-            padding: 0.25rem 0.75rem;
-            white-space: nowrap;
-        }
-        .exp-org {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--mute);
-            margin-bottom: 0.85rem;
-        }
-        .exp-summary {
-            font-size: 0.98rem;
-            color: var(--ink-2);
-            line-height: 1.7;
-            max-width: 72ch;
-        }
-        .exp-bullets {
-            list-style: none;
-            margin-top: 0.95rem;
+        /* ─── EXPERIENCE TIMELINE (clean hairline rows, no boxes) ─── */
+        .timeline { display: flex; flex-direction: column; }
+        .timeline-item {
             display: grid;
-            gap: 0.6rem;
-            max-width: 72ch;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 0.75rem 2.25rem;
+            padding: 1.75rem 0;
+            border-top: 1px solid var(--line);
         }
-        .exp-bullets li {
-            position: relative;
-            padding-left: 1.2rem;
-            font-size: 0.95rem;
-            color: var(--ink-2);
-            line-height: 1.65;
-        }
-        .exp-bullets li::before {
-            content: "◆";
-            position: absolute;
-            left: 0;
-            font-size: 0.72rem;
-            top: 0.15rem;
-            color: var(--accent);
-        }
-        .exp-bullets a {
-            color: var(--accent);
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
+        .timeline-item:first-child { border-top: none; padding-top: 0; }
+        .exp-period { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--accent); }
+        .exp-org { font-size: 0.92rem; font-weight: 600; color: var(--mute); margin-top: 0.25rem; line-height: 1.45; }
+        .exp-role { font-family: var(--display); font-size: 1.18rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.55rem; }
+        .exp-summary { font-size: 0.98rem; color: var(--ink-2); line-height: 1.7; max-width: 68ch; }
+        .exp-bullets { list-style: none; margin-top: 0.85rem; display: grid; gap: 0.55rem; max-width: 68ch; }
+        .exp-bullets li { position: relative; padding-left: 1.15rem; font-size: 0.95rem; color: var(--ink-2); line-height: 1.65; }
+        .exp-bullets li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+        .exp-bullets a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-        .edu-grid {
+        .edu-row {
             margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
+            gap: 1.25rem 2rem;
         }
-        .edu-card {
-            background: var(--bg-2);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.15rem 1.3rem;
-        }
-        .edu-label {
-            font-family: var(--mono);
-            font-size: 0.69rem;
-            font-weight: 600;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.3rem;
-        }
-        .edu-title {
-            font-family: var(--display);
-            font-weight: 700;
-            font-size: 0.98rem;
-            color: var(--ink);
-        }
+        .edu-label { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+        .edu-title { font-family: var(--display); font-weight: 700; font-size: 0.98rem; margin-top: 0.25rem; }
 
-        /* ─── INSIGHTS (ARTICLES & SPEAKING) ─── */
+        /* ─── INSIGHTS (filterable hairline rows, no boxes) ─── */
         .insights-bar {
             display: flex;
             flex-wrap: wrap;
@@ -846,11 +495,11 @@
         }
         .filter-tabs {
             display: inline-flex;
-            gap: 0.35rem;
+            gap: 0.3rem;
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 0.28rem;
+            border-radius: 10px;
+            padding: 0.25rem;
         }
         .filter-tab {
             font-family: var(--mono);
@@ -859,130 +508,72 @@
             color: var(--mute);
             background: transparent;
             border: none;
-            border-radius: 9px;
-            padding: 0.42rem 0.9rem;
+            border-radius: 7px;
+            padding: 0.4rem 0.85rem;
             cursor: pointer;
-            transition: background-color 0.18s ease, color 0.18s ease;
         }
         .filter-tab:hover { color: var(--ink); }
-        .filter-tab.is-active {
-            background: var(--btn-bg);
-            color: var(--btn-ink);
-        }
+        .filter-tab.is-active { background: var(--btn-bg); color: var(--btn-ink); }
 
-        .insights-grid {
+        .insights-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
+            gap: 0 2.25rem;
         }
-        .insight-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.35rem;
+        .insight-item {
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--line);
             text-decoration: none;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.2s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
+            gap: 0.4rem;
         }
-        .insight-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            background: var(--surface-hover);
-        }
-        .insight-card[hidden] { display: none; }
-        .insight-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-        .insight-kind {
+        .insight-item:hover .insight-title {
             color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
+        .insight-item[hidden] { display: none; }
+        .insight-meta { display: flex; justify-content: space-between; gap: 0.75rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; }
+        .insight-kind { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
         .insight-date { color: var(--mute); }
-        .insight-title {
-            font-family: var(--display);
-            font-size: 1.04rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.35;
-        }
-        .insight-desc {
-            font-size: 0.92rem;
-            color: var(--ink-2);
-            line-height: 1.6;
-        }
+        .insight-title { font-family: var(--display); font-size: 1.04rem; font-weight: 700; line-height: 1.35; transition: color 0.15s ease; }
+        .insight-desc { font-size: 0.93rem; color: var(--ink-2); line-height: 1.6; }
 
         /* ─── CONTACT & FOOTER ─── */
         .contact-banner {
-            background: linear-gradient(135deg, var(--surface) 0%, var(--bg-2) 100%);
+            background: var(--surface);
             border: 1px solid var(--line-2);
-            border-radius: 18px;
-            padding: clamp(2rem, 4vw, 3rem);
-            box-shadow: var(--card-shadow);
+            border-radius: 16px;
+            padding: clamp(1.75rem, 4vw, 2.75rem);
+            box-shadow: var(--shadow);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 1.5rem 2.5rem;
+            gap: 1.5rem 2rem;
         }
-        .contact-banner h2 {
-            font-family: var(--display);
-            font-size: clamp(1.7rem, 3vw, 2.25rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-        }
-        .contact-banner p {
-            font-size: 1.02rem;
-            color: var(--ink-2);
-            max-width: 56ch;
-            line-height: 1.68;
-        }
+        .contact-banner h2 { font-family: var(--display); font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 0.45rem; }
+        .contact-banner p { font-size: 1.02rem; color: var(--ink-2); max-width: 56ch; }
 
         .site-footer {
-            max-width: 1180px;
-            margin: 0 auto;
             padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
             border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
             gap: 1rem;
             font-size: 0.85rem;
             color: var(--mute);
         }
-        .footer-links {
-            display: flex;
-            gap: 1.25rem;
-            align-items: center;
-        }
-        .footer-links a {
-            color: var(--ink-2);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .footer-links a:hover {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
+        .site-footer a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+        .site-footer a:hover { color: var(--accent); text-decoration: underline; }
 
         /* ─── MOBILE DRAWER ─── */
         .mobile-drawer {
             position: fixed;
             inset: 0;
-            z-index: 220;
+            z-index: 200;
             background: var(--bg);
             padding: 1.75rem;
             display: flex;
@@ -1012,62 +603,52 @@
             font-family: var(--display);
             font-size: 1.65rem;
             font-weight: 700;
-            color: var(--ink);
             text-decoration: none;
             border-bottom: 1px solid var(--line);
             padding-bottom: 0.55rem;
         }
-        .mobile-drawer a:hover { color: var(--accent); }
 
         /* ─── RESPONSIVE ─── */
-        @media (max-width: 1024px) {
-            .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 980px) {
+            .kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .kpi-item:nth-child(3) { border-right: none; }
+            .kpi-item:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
             .impact-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .impact-card.featured,
-            .impact-card.wide { grid-column: span 2; }
+            .impact-card.featured, .impact-card.wide { grid-column: span 2; }
             .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 820px) {
             .nav-links { display: none; }
             .mobile-menu-btn { display: inline-flex; }
             .hero-grid { grid-template-columns: 1fr; }
             .portrait-card { justify-self: start; max-width: 340px; }
-            .about-columns,
-            .reach-panel,
-            .edu-grid,
-            .insights-grid { grid-template-columns: 1fr; }
+            .two-col, .reach-split, .timeline-item, .edu-row, .insights-list { grid-template-columns: 1fr; }
         }
 
-        @media (max-width: 600px) {
-            .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .impact-bento,
-            .leadership-grid { grid-template-columns: 1fr; }
-            .impact-card.featured,
-            .impact-card.wide { grid-column: span 1; }
+        @media (max-width: 580px) {
+            .kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kpi-item { border-right: none; border-bottom: 1px solid var(--line); }
+            .kpi-item:nth-child(odd):not(:last-child) { border-right: 1px solid var(--line); }
+            .kpi-item:last-child { grid-column: 1 / -1; border-bottom: none; }
+            .impact-bento, .leadership-grid { grid-template-columns: 1fr; }
+            .impact-card.featured, .impact-card.wide { grid-column: span 1; }
             .geo-item { grid-template-columns: 1fr; gap: 0.2rem; }
-            .brand-name { font-size: 1rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                transition: none !important;
-                animation: none !important;
-            }
+            *, *::before, *::after { transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-<a class="skip-link" href="#top">Skip to content</a>
-<div id="scroll-progress" aria-hidden="true"></div>
-
 <header class="navbar">
-    <div class="nav-inner">
+    <div class="container nav-inner">
         <a href="#top" class="brand-mark">
             <span class="monogram" aria-hidden="true">MG</span>
-            <span class="brand-name">Madhu Gollapudi</span>
+            <span>Madhu Gollapudi</span>
         </a>
 
         <div class="nav-right">
@@ -1083,7 +664,7 @@
             <button
                 type="button"
                 id="theme-toggle"
-                class="theme-toggle-btn"
+                class="icon-btn"
                 aria-label="Switch to light mode"
                 title="Switch to light mode"
                 aria-pressed="false"
@@ -1097,8 +678,8 @@
                 </svg>
             </button>
 
-            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
                 </svg>
             </button>
@@ -1109,24 +690,19 @@
 <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <button type="button" class="mobile-drawer-close" id="mobile-drawer-close">Close</button>
     <a href="#about">About</a>
-    <a href="#impact">Impact &amp; Outcomes</a>
+    <a href="#impact">Impact</a>
     <a href="#leadership">Leadership</a>
     <a href="#experience">Experience</a>
     <a href="#insights">Insights</a>
     <a href="#contact">Contact</a>
-    <a href="brand.html">Brand Standard</a>
 </div>
 
 <main id="top" class="container">
     <!-- HERO -->
-    <section class="hero-section" aria-label="Executive introduction">
+    <section class="hero" aria-label="Executive introduction">
         <div class="hero-grid">
             <div>
-                <div class="hero-badge">
-                    <span class="hero-badge-dot" aria-hidden="true"></span>
-                    <span>Technology &amp; Engineering Executive</span>
-                </div>
-                <h1 class="hero-headline">Madhusudhana Rao Gollapudi</h1>
+                <h1>Madhusudhana Rao Gollapudi</h1>
                 <p class="hero-positioning">
                     Product Innovation &amp; Architectural Transformation · AI Platforms · GCC Leadership
                 </p>
@@ -1140,68 +716,50 @@
                     Board &amp; Advisory Roles · AI / Agentic AI Strategy · GCC Setup &amp; Transformation · M&amp;A Technology Due Diligence · Europe, APAC, Middle East &amp; USA
                 </p>
                 <div class="hero-ctas">
-                    <a href="#impact" class="btn btn-primary">Explore Impact &amp; Ventures ↓</a>
+                    <a href="#impact" class="btn btn-primary">Explore Impact &amp; Outcomes ↓</a>
                     <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="btn btn-secondary">Get in Touch on LinkedIn ↗</a>
                 </div>
             </div>
 
             <aside class="portrait-card" aria-label="Portrait of Madhusudhana Rao Gollapudi">
-                <div class="portrait-img-wrap">
-                    <img src="unnamed.jpg" alt="Madhusudhana Rao Gollapudi">
-                </div>
+                <img src="unnamed.jpg" alt="Madhusudhana Rao Gollapudi">
                 <div class="portrait-caption">
-                    <div>
-                        <div class="portrait-name">Madhusudhana Rao Gollapudi</div>
-                        <div class="portrait-role">Strategic Consultant &amp; Board Advisor</div>
-                    </div>
-                    <span class="portrait-badge">30+ Yrs</span>
+                    <div class="portrait-name">Madhusudhana Rao Gollapudi</div>
+                    <div class="portrait-role">Technology &amp; Engineering Executive</div>
                 </div>
             </aside>
         </div>
 
-        <!-- 5-METRIC KPI RIBBON -->
-        <div class="kpi-strip" aria-label="Headline career metrics">
-            <div class="kpi-card">
+        <div class="kpi-bar" aria-label="Headline career metrics">
+            <div class="kpi-item">
                 <span class="kpi-num">30+</span>
-                <span class="kpi-label">Years of Leadership</span>
+                <span class="kpi-label">Years Leadership</span>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-item">
                 <span class="kpi-num">US$500M+</span>
                 <span class="kpi-label">Portfolio Revenue</span>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-item">
                 <span class="kpi-num">25 → 1,800+</span>
-                <span class="kpi-label">Team Built &amp; Scaled</span>
+                <span class="kpi-label">Team Scaled</span>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-item">
                 <span class="kpi-num">2,000+</span>
                 <span class="kpi-label">Professionals Led</span>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-item">
                 <span class="kpi-num">£750M+</span>
                 <span class="kpi-label">Products &amp; Platforms</span>
             </div>
         </div>
-    </section>
 
-    <!-- ORGANISATIONS & CLIENTS STRIP -->
-    <div class="client-ribbon" aria-label="Organisations and clients">
-        <span class="client-ribbon-label">Organisations &amp; Clients</span>
-        <div class="client-pills">
-            <span class="client-pill">Capita plc</span>
-            <span class="client-pill">Mphasis (HP)</span>
-            <span class="client-pill">AIG Europe</span>
-            <span class="client-pill">Prudential</span>
-            <span class="client-pill">Zurich</span>
-            <span class="client-pill">Aviva</span>
-            <span class="client-pill">Phoenix</span>
-            <span class="client-pill">Royal London</span>
-            <span class="client-pill">Friends Life</span>
-            <span class="client-pill">Amgen</span>
-            <span class="client-pill">Ministry of Justice</span>
-            <span class="client-pill">LIC India</span>
+        <div class="client-line" aria-label="Organisations and clients">
+            <span class="client-label">Organisations &amp; Clients</span>
+            <p class="client-names">
+                Capita plc · Mphasis (HP) · AIG Europe · Prudential · Zurich · Aviva · Phoenix · Royal London · Friends Life · Amgen · Ministry of Justice · LIC India
+            </p>
         </div>
-    </div>
+    </section>
 
     <!-- IMPACT & OUTCOMES -->
     <section id="impact" class="section">
@@ -1299,31 +857,26 @@
             End-to-end GCC lifecycle leadership, regulatory governance and commercial technology alignment across four continents.
         </p>
 
-        <div class="about-columns">
-            <div class="about-card">
-                <p>
-                    He has led product engineering organisations of 2,000+ professionals across India, UK, Europe,
-                    Ireland, South Africa, Australia and North America, with portfolios exceeding US$500M in revenue.
-                    His experience spans the complete GCC lifecycle — strategy, setup, scale, transformation and
-                    sustained operations — including organisation design, site expansion, ISO 27K-aligned Information
-                    Security, talent, HR, legal, compliance, facilities and finance, with governance and engagement
-                    with government authorities and regulatory bodies.
-                </p>
-            </div>
-            <div class="about-card">
-                <p>
-                    At board level, he aligns technology investment with business strategy, accelerates product
-                    innovation, develops executive leadership teams and delivers measurable commercial outcomes — and
-                    advises executives and boards on digital transformation, AI strategy, M&amp;A technology
-                    integration and enterprise architecture.
-                </p>
-            </div>
+        <div class="two-col prose">
+            <p>
+                He has led product engineering organisations of 2,000+ professionals across India, UK, Europe, Ireland,
+                South Africa, Australia and North America, with portfolios exceeding US$500M in revenue. His experience
+                spans the complete GCC lifecycle — strategy, setup, scale, transformation and sustained operations —
+                including organisation design, site expansion, ISO 27K-aligned Information Security, talent, HR, legal,
+                compliance, facilities and finance, with governance and engagement with government authorities and
+                regulatory bodies.
+            </p>
+            <p>
+                At board level, he aligns technology investment with business strategy, accelerates product innovation,
+                develops executive leadership teams and delivers measurable commercial outcomes — and advises executives
+                and boards on digital transformation, AI strategy, M&amp;A technology integration and enterprise architecture.
+            </p>
         </div>
 
-        <div class="reach-panel">
+        <div class="reach-split">
             <div>
                 <h3 class="sub-heading">Geographies Led Across</h3>
-                <div class="geo-list">
+                <div>
                     <div class="geo-item">
                         <span class="geo-region">Europe</span>
                         <span class="geo-places">UK · Ireland · Germany · Austria · Switzerland · France · Italy · Netherlands · Belgium · Portugal · Scandinavia</span>
@@ -1345,20 +898,11 @@
 
             <div>
                 <h3 class="sub-heading">Industries &amp; Products Built</h3>
-                <div class="tag-cloud">
-                    <span class="tag-chip">Banking &amp; Capital Markets</span>
-                    <span class="tag-chip">Digital Financial Services</span>
-                    <span class="tag-chip">Insurance — Life, P&amp;C, Health, Group, Reinsurance</span>
-                    <span class="tag-chip">Healthcare, Pharma &amp; Hospital Management</span>
-                    <span class="tag-chip">Public Sector</span>
-                    <span class="tag-chip">EdTech</span>
-                    <span class="tag-chip">Enterprise SaaS &amp; ERP</span>
-                    <span class="tag-chip">Retail</span>
-                    <span class="tag-chip">Manufacturing &amp; Supply Chain</span>
-                    <span class="tag-chip">Hospitality</span>
-                    <span class="tag-chip">Poultry Tracking</span>
-                    <span class="tag-chip">Critical Communication — Mines, Police &amp; Ambulance</span>
-                </div>
+                <p class="industries-text">
+                    Banking &amp; Capital Markets · Digital Financial Services · Insurance (Life, P&amp;C, Health, Group, Reinsurance) ·
+                    Healthcare, Pharma &amp; Hospital Management · Public Sector · EdTech · Enterprise SaaS &amp; ERP · Retail ·
+                    Manufacturing &amp; Supply Chain · Hospitality · Poultry Tracking · Critical Communication (Mines, Police &amp; Ambulance)
+                </p>
             </div>
         </div>
     </section>
@@ -1370,32 +914,32 @@
         <p class="section-lead">Six leadership disciplines, from product vision to operational excellence.</p>
 
         <div class="leadership-grid">
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">01 / PRODUCT</div>
                 <h3 class="discipline-name">Product &amp; Portfolio</h3>
                 <p class="discipline-desc">Vision, strategy &amp; portfolio; platform strategy; innovation; customer experience.</p>
             </div>
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">02 / TECHNOLOGY</div>
                 <h3 class="discipline-name">Architecture &amp; AI</h3>
                 <p class="discipline-desc">Enterprise architecture; cloud &amp; architectural transformation; AI &amp; data platforms; platform engineering; cyber security.</p>
             </div>
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">03 / BUSINESS</div>
                 <h3 class="discipline-name">P&amp;L &amp; M&amp;A</h3>
                 <p class="discipline-desc">P&amp;L ownership; investment strategy &amp; business transformation; M&amp;A technology due diligence; global delivery.</p>
             </div>
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">04 / OPERATIONS</div>
                 <h3 class="discipline-name">Operational Excellence</h3>
                 <p class="discipline-desc">Engineering transformation; DevSecOps &amp; Tech CoEs; AI-assisted engineering; quality; technology governance; GCCs.</p>
             </div>
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">05 / NETWORK</div>
                 <h3 class="discipline-name">Advisory Ecosystem</h3>
                 <p class="discipline-desc">Collaboration with BCG, EY, McKinsey, PwC, Bain, Deloitte and KPMG; hyperscaler alliances.</p>
             </div>
-            <div class="discipline-card">
+            <div class="discipline">
                 <div class="discipline-num">06 / ENTERPRISE</div>
                 <h3 class="discipline-name">Enterprise Functions</h3>
                 <p class="discipline-desc">HR; InfoSec; Finance; Compliance; IT Ops; Facilities and Logistics.</p>
@@ -1409,107 +953,118 @@
         <h2 class="section-title">Experience &amp; Education</h2>
         <p class="section-lead">Three decades scaling engineering centres, insurance platforms and global technology delivery.</p>
 
-        <div class="exp-timeline">
-            <article class="exp-card">
-                <div class="exp-head">
+        <div class="timeline">
+            <article class="timeline-item">
+                <div>
+                    <div class="exp-period">Apr 2025 – Present</div>
+                    <div class="exp-org">Independent Board &amp; Executive Advisory</div>
+                </div>
+                <div>
                     <h3 class="exp-role">Strategic Consultant &amp; Advisor — AI Platforms, Agentic AI &amp; Enterprise Transformation</h3>
-                    <span class="exp-period">Apr 2025 – Present</span>
+                    <p class="exp-summary">
+                        Advises enterprises, private equity firms and startups on product strategy, AI and Agentic AI
+                        adoption, enterprise architecture, data strategy, technology due diligence, M&amp;A and GCC
+                        strategy across Banking, Insurance, Manufacturing, EdTech, Healthcare and Logistics.
+                    </p>
                 </div>
-                <div class="exp-org">Independent Board &amp; Executive Advisory</div>
-                <p class="exp-summary">
-                    Advises enterprises, private equity firms and startups on product strategy, AI and Agentic AI
-                    adoption, enterprise architecture, data strategy, technology due diligence, M&amp;A and GCC
-                    strategy across Banking, Insurance, Manufacturing, EdTech, Healthcare and Logistics.
-                </p>
             </article>
 
-            <article class="exp-card">
-                <div class="exp-head">
+            <article class="timeline-item">
+                <div>
+                    <div class="exp-period">Nov 2010 – Feb 2025</div>
+                    <div class="exp-org">Capita plc<br>Director → Senior Director → Managing Director</div>
+                </div>
+                <div>
                     <h3 class="exp-role">Managing Director &amp; Technology Leader — Digital Development Centre</h3>
-                    <span class="exp-period">Nov 2010 – Feb 2025</span>
+                    <p class="exp-summary">
+                        Led product engineering, product strategy, GTM, P&amp;L, AI adoption and GCC growth, growing the
+                        centre from 25 to 1,800+ professionals across Europe (including UK, Ireland and Poland), India,
+                        South Africa and the Middle East.
+                    </p>
+                    <ul class="exp-bullets">
+                        <li>Built technology centres from the ground up for leading insurers (Prudential, Zurich, Phoenix, Aviva, Royal London, Friends Life), growing from 15 to 200+ professionals with governance and engineering practices recognised year after year.</li>
+                        <li>Led co-development of a UK Insurance ERP with Mastek that became the Majesco Insurance Platform, now a Top 10 policy administration solution.</li>
+                        <li>Established CoEs across Automation, Front-End, Middleware, Domain, Testing, Architecture, Mobile, UX, Open Source, Data, APIs, Innovation and AI, including an API CoE and internal technology marketplace.</li>
+                        <li>Rolled out AI across operations (voice and chat assistants, knowledge management, customer service) and the SDLC; built an AI team in partnership with Microsoft and pioneered GitHub Copilot adoption.</li>
+                        <li>Documented in <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener">ISACA's CMMI case study of Capita</a>: the centre achieved CMMI Maturity Level 5 (DEV) in 2020 under a “VirtualFirst” appraisal, with customer NPS of +75/+95 and employee eNPS rising from 17 to +28.</li>
+                        <li>Aligned Business, Product, Engineering and Architecture via Leadership Ignite Workshops across schools, payments, mortgages, workforce management, travel, housing, utilities, justice and insurance.</li>
+                    </ul>
                 </div>
-                <div class="exp-org">Capita plc · Director → Senior Director → Managing Director</div>
-                <p class="exp-summary">
-                    Led product engineering, product strategy, GTM, P&amp;L, AI adoption and GCC growth, growing the
-                    centre from 25 to 1,800+ professionals across Europe (including UK, Ireland and Poland), India,
-                    South Africa and the Middle East.
-                </p>
-                <ul class="exp-bullets">
-                    <li>Built technology centres from the ground up for leading insurers (Prudential, Zurich, Phoenix, Aviva, Royal London, Friends Life), growing from 15 to 200+ professionals with governance and engineering practices recognised year after year.</li>
-                    <li>Led co-development of a UK Insurance ERP with Mastek that became the Majesco Insurance Platform, now a Top 10 policy administration solution.</li>
-                    <li>Established CoEs across Automation, Front-End, Middleware, Domain, Testing, Architecture, Mobile, UX, Open Source, Data, APIs, Innovation and AI, including an API CoE and internal technology marketplace.</li>
-                    <li>Rolled out AI across operations (voice and chat assistants, knowledge management, customer service) and the SDLC; built an AI team in partnership with Microsoft and pioneered GitHub Copilot adoption.</li>
-                    <li>Documented in <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener">ISACA's CMMI case study of Capita</a>: the centre achieved CMMI Maturity Level 5 (DEV) in 2020 under a “VirtualFirst” appraisal, with customer NPS of +75/+95 and employee eNPS rising from 17 to +28.</li>
-                    <li>Aligned Business, Product, Engineering and Architecture via Leadership Ignite Workshops across schools, payments, mortgages, workforce management, travel, housing, utilities, justice and insurance.</li>
-                </ul>
             </article>
 
-            <article class="exp-card">
-                <div class="exp-head">
+            <article class="timeline-item">
+                <div>
+                    <div class="exp-period">Mar 2005 – Oct 2010</div>
+                    <div class="exp-org">Mphasis (An HP Company)<br>Group Manager · AIG Europe Leader</div>
+                </div>
+                <div>
                     <h3 class="exp-role">Location Leader, Country Manager &amp; Director on the Board (Ireland)</h3>
-                    <span class="exp-period">Mar 2005 – Oct 2010</span>
+                    <p class="exp-summary">
+                        Led product engineering, digital transformation and business architecture for AIG Europe and
+                        Amgen Biotech, managing CoEs and programmes worth over US$170M across Europe and India. As Board
+                        Director of Mphasis Ireland, drove governance and executive relationships. Delivered ERP workflow
+                        automation for underwriting (UK, Western Europe) and the “Direct Marketing Web” Accident &amp;
+                        Health platform (Germany, Netherlands, Austria).
+                    </p>
+                    <ul class="exp-bullets">
+                        <li>ITSM Leadership (Amgen): Established ITIL V3-aligned ITSM across India, US and Netherlands, governing 24×7 L1/L2/L3 support, service management processes, SLAs and escalations; strengthened service reliability, resolution, accountability, operational control and stakeholder trust through transparent governance and reporting.</li>
+                    </ul>
                 </div>
-                <div class="exp-org">Mphasis (An HP Company) · Group Manager · Analysis &amp; Implementation Leader (AIG Europe)</div>
-                <p class="exp-summary">
-                    Led product engineering, digital transformation and business architecture for AIG Europe and Amgen
-                    Biotech, managing CoEs and programmes worth over US$170M across Europe and India. As Board Director
-                    of Mphasis Ireland, drove governance and executive relationships. Delivered ERP workflow automation for
-                    underwriting (UK, Western Europe) and the “Direct Marketing Web” Accident &amp; Health platform
-                    (Germany, Netherlands, Austria).
-                </p>
-                <ul class="exp-bullets">
-                    <li>ITSM Leadership (Amgen): Established ITIL V3-aligned ITSM across India, US and Netherlands, governing 24×7 L1/L2/L3 support, service management processes, SLAs and escalations; strengthened service reliability, resolution, accountability, operational control and stakeholder trust through transparent governance and reporting.</li>
-                </ul>
             </article>
 
-            <article class="exp-card">
-                <div class="exp-head">
+            <article class="timeline-item">
+                <div>
+                    <div class="exp-period">Mar 2001 – Feb 2005</div>
+                    <div class="exp-org">Lumley Technologies / HPS (HCL Perot Systems)</div>
+                </div>
+                <div>
                     <h3 class="exp-role">Lead Functional Architect</h3>
-                    <span class="exp-period">Mar 2001 – Feb 2005</span>
+                    <p class="exp-summary">
+                        Led functional architecture and product design for core insurance platforms (policy
+                        administration, underwriting, claims, finance, treasury, reinsurance) across Australia, New
+                        Zealand and Malaysia.
+                    </p>
                 </div>
-                <div class="exp-org">Lumley Technologies / HPS (HCL Perot Systems)</div>
-                <p class="exp-summary">
-                    Led functional architecture and product design for core insurance platforms (policy administration,
-                    underwriting, claims, finance, treasury, reinsurance) across Australia, New Zealand and Malaysia.
-                </p>
             </article>
 
-            <article class="exp-card">
-                <div class="exp-head">
-                    <h3 class="exp-role">Techno-Functional Leader</h3>
-                    <span class="exp-period">Feb 1993 – Mar 2001</span>
+            <article class="timeline-item">
+                <div>
+                    <div class="exp-period">Feb 1993 – Mar 2001</div>
+                    <div class="exp-org">Life Insurance Corporation of India</div>
                 </div>
-                <div class="exp-org">Life Insurance Corporation of India</div>
-                <p class="exp-summary">
-                    Managed the end-to-end Life Insurance operations lifecycle. Initiated, designed, developed and
-                    implemented programmes to optimise processes and drive operational efficiencies across underwriting,
-                    finance, reporting, policy administration and Management Information Systems (MIS).
-                </p>
+                <div>
+                    <h3 class="exp-role">Techno-Functional Leader</h3>
+                    <p class="exp-summary">
+                        Managed the end-to-end Life Insurance operations lifecycle. Initiated, designed, developed and
+                        implemented programmes to optimise processes and drive operational efficiencies across
+                        underwriting, finance, reporting, policy administration and Management Information Systems (MIS).
+                    </p>
+                </div>
             </article>
         </div>
 
-        <div class="edu-grid" aria-label="Education">
-            <div class="edu-card">
+        <div class="edu-row" aria-label="Education">
+            <div>
                 <div class="edu-label">Education</div>
                 <div class="edu-title">MBA — Operations Management</div>
             </div>
-            <div class="edu-card">
+            <div>
                 <div class="edu-label">Education</div>
                 <div class="edu-title">PG — Business Analytics &amp; BI</div>
             </div>
-            <div class="edu-card">
+            <div>
                 <div class="edu-label">Education</div>
                 <div class="edu-title">Graduate — Computer Science</div>
             </div>
         </div>
     </section>
 
-    <!-- INSIGHTS: ARTICLES & SPEAKING -->
+    <!-- INSIGHTS -->
     <section id="insights" class="section">
         <div class="insights-bar">
             <div>
                 <div class="section-eyebrow">Thought Leadership</div>
-                <h2 class="section-title" style="margin-bottom:0.35rem;">Insights: Articles &amp; Speaking</h2>
+                <h2 class="section-title" style="margin-bottom:0.3rem;">Insights: Articles &amp; Speaking</h2>
                 <p class="section-lead" style="margin-bottom:0;">Articles published on LinkedIn, and recent leadership panels and forums.</p>
             </div>
             <div class="filter-tabs" role="tablist" aria-label="Filter insights">
@@ -1519,68 +1074,68 @@
             </div>
         </div>
 
-        <div class="insights-grid" id="writing-list">
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_genai-aws-pacewisdom-share-7501252572909883392-xJTO/" target="_blank" rel="noopener" class="insight-card" data-kind="speaking">
+        <div class="insights-list" id="writing-list">
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_genai-aws-pacewisdom-share-7501252572909883392-xJTO/" target="_blank" rel="noopener" class="insight-item" data-kind="speaking">
                 <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Sep 2026 · Bengaluru</span></div>
                 <div class="insight-title">Building Production-Ready GenAI on AWS — Leadership Panel</div>
                 <div class="insight-desc">Panel speaker at the Pace Wisdom / AWS event at The Ritz-Carlton, Bengaluru: “How do you decide whether a GenAI use case is ready to move forward?”</div>
             </a>
 
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_emergetech2026-ugcPost-7434876061722660864-PnWl/" target="_blank" rel="noopener" class="insight-card" data-kind="speaking">
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_emergetech2026-ugcPost-7434876061722660864-PnWl/" target="_blank" rel="noopener" class="insight-item" data-kind="speaking">
                 <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Feb–Mar 2026 · Jaipur</span></div>
                 <div class="insight-title">EmergeTech 2026 — Panel Moderator</div>
                 <div class="insight-desc">Moderated “Intelligence at Scale: How GenAI &amp; Agentic AI are Rewriting Enterprise Value”, with CTOs and CIOs from Capgemini, Starbucks India, Cadila Pharmaceuticals and Dr. Batra's Group.</div>
             </a>
 
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_i-was-pleased-to-participate-in-the-invite-only-ugcPost-7430625817145196544-WH06/" target="_blank" rel="noopener" class="insight-card" data-kind="speaking">
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_i-was-pleased-to-participate-in-the-invite-only-ugcPost-7430625817145196544-WH06/" target="_blank" rel="noopener" class="insight-item" data-kind="speaking">
                 <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Feb 2026 · Hyderabad</span></div>
                 <div class="insight-title">GCC Vantage Leadership Forum — Speaker</div>
                 <div class="insight-desc">Speaker at the invite-only forum on “AI for Enterprise Value: How GCCs Become Stakeholders” — how GCCs transition from passive service providers to AI-driven innovation powerhouses.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/evolution-technology-insurance-some-challenges-2026-gollapudi-ye6qc" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/evolution-technology-insurance-some-challenges-2026-gollapudi-ye6qc" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Jan 2026</span></div>
                 <div class="insight-title">Evolution of Technology in Insurance: Some Challenges and Opportunities in 2026</div>
                 <div class="insight-desc">Where insurance stands in 2026, and the challenges and opportunities technology brings.</div>
             </a>
 
-            <a href="https://www.linkedin.com/posts/rethinkhrconclave-trusttechtalent-hrinnovation-ugcPost-7207349802987069440-AG3D/" target="_blank" rel="noopener" class="insight-card" data-kind="speaking">
+            <a href="https://www.linkedin.com/posts/rethinkhrconclave-trusttechtalent-hrinnovation-ugcPost-7207349802987069440-AG3D/" target="_blank" rel="noopener" class="insight-item" data-kind="speaking">
                 <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">May 2024 · Pune</span></div>
                 <div class="insight-title">Rethink HR Conclave 2024 — Speaker</div>
                 <div class="insight-desc">Shared his vision on how “Trust, Technology, and Talent” will shape the future of HR practices, and the importance of the ethical use of technology.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/evolution-programming-languages-assembly-language-genai-gollapudi-za1nc" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/evolution-programming-languages-assembly-language-genai-gollapudi-za1nc" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Mar 2024</span></div>
                 <div class="insight-title">Evolution of Programming Languages (Assembly language to GenAI algorithms): Continued Abstraction for ease of use</div>
                 <div class="insight-desc">How abstraction has improved over the years, from assembly language to GenAI algorithms.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/generative-ai-enterprise-architecture-alignment-gollapudi" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/generative-ai-enterprise-architecture-alignment-gollapudi" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
                 <div class="insight-title">Generative AI and Enterprise Architecture Alignment</div>
                 <div class="insight-desc">Generative AI and enterprise architecture alignment is an evolving field of consideration for businesses.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/importance-data-strategy-organisations-implementing-ai-gollapudi" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/importance-data-strategy-organisations-implementing-ai-gollapudi" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
                 <div class="insight-title">Importance of Data Strategy for Organisations in Implementing Generative AI</div>
                 <div class="insight-desc">In enterprises, GenAI can augment decision-making and aid human decision-makers, if the data strategy is right.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/collaborative-approach-implementing-generative-ai-gollapudi" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/collaborative-approach-implementing-generative-ai-gollapudi" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
                 <div class="insight-title">Collaborative Approach in Implementing Generative AI Solutions</div>
                 <div class="insight-desc">How a collaborative approach can be employed for the implementation of Generative AI solutions.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/generative-ai-opportunity-enhancement-madhusudhana-rao-gollapudi" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/generative-ai-opportunity-enhancement-madhusudhana-rao-gollapudi" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Aug 2023</span></div>
                 <div class="insight-title">Generative AI — An Opportunity for Enhancement</div>
                 <div class="insight-desc">Generative AI will be, already is, the most significant global disruptive force.</div>
             </a>
 
-            <a href="https://www.linkedin.com/pulse/concept-co-creation-building-digital-solutions-cost-gollapudi" target="_blank" rel="noopener" class="insight-card" data-kind="article">
+            <a href="https://www.linkedin.com/pulse/concept-co-creation-building-digital-solutions-cost-gollapudi" target="_blank" rel="noopener" class="insight-item" data-kind="article">
                 <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Mar 2023</span></div>
                 <div class="insight-title">Concept of 'Co-Creation' in building 'Digital Solutions' to enhance revenue at optimal cost</div>
                 <div class="insight-desc">Co-creating digital solutions to enable growth for organisations, drawing on experience since the early 1990s.</div>
@@ -1603,17 +1158,12 @@
     </section>
 </main>
 
-<footer class="site-footer">
+<footer class="container site-footer">
     <span>© 2026 Madhusudhana Rao Gollapudi · madhugollapudi.com</span>
-    <div class="footer-links">
-        <a href="brand.html">Brand Standard (/brand)</a>
-        <a href="brand.md">brand.md</a>
-        <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+    <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener">LinkedIn ↗</a>
 </footer>
 
 <script>
-    // Theme toggle with Sun (dark->light) & Moon (light->dark) icon button
     const themeToggle = document.getElementById('theme-toggle');
     const sunIcon = themeToggle.querySelector('.theme-icon-sun');
     const moonIcon = themeToggle.querySelector('.theme-icon-moon');
@@ -1629,49 +1179,21 @@
     }
 
     syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
-
     themeToggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch {}
         syncThemeUI(next);
     });
 
-    // Scroll progress bar
-    const progress = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-        const st = window.scrollY;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
-    }, { passive: true });
-
-    // Active nav highlight on scroll
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if ('IntersectionObserver' in window && sections.length) {
-        const spy = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    const id = '#' + entry.target.id;
-                    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
-                }
-            }
-        }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
-        sections.forEach(s => spy.observe(s));
-    }
-
-    // Mobile drawer
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('mobile-drawer-close');
-
-    function setDrawer(open) {
+    const setDrawer = (open) => {
         mobileDrawer.classList.toggle('is-open', open);
         mobileDrawer.setAttribute('aria-hidden', String(!open));
         mobileBtn.setAttribute('aria-expanded', String(open));
-    }
-
+    };
     mobileBtn.addEventListener('click', () => setDrawer(true));
     mobileClose.addEventListener('click', () => setDrawer(false));
     mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
@@ -1679,9 +1201,8 @@
         if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) setDrawer(false);
     });
 
-    // Insights filter tabs
-    const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
-    const insightCards = Array.from(document.querySelectorAll('#writing-list .insight-card'));
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const insightItems = document.querySelectorAll('#writing-list .insight-item');
     filterTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const filter = tab.dataset.filter;
@@ -1690,8 +1211,8 @@
                 t.classList.toggle('is-active', active);
                 t.setAttribute('aria-selected', String(active));
             });
-            insightCards.forEach(card => {
-                card.hidden = filter !== 'all' && card.dataset.kind !== filter;
+            insightItems.forEach(item => {
+                item.hidden = filter !== 'all' && item.dataset.kind !== filter;
             });
         });
     });
