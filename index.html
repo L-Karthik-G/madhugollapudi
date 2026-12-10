@@ -18,6 +18,9 @@
                 const saved = localStorage.getItem('theme');
                 const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', saved || preferred);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.classList.add('has-reveal');
+                }
             } catch {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -52,23 +55,23 @@
         }
 
         [data-theme="light"] {
-            --bg: #f4ebe1;
-            --bg-2: #eadbc8;
-            --surface: #fdf8f2;
-            --surface-hover: #fffbf7;
-            --ink: #23170f;
-            --ink-2: #362519;
-            --mute: #7c5e48;
-            --accent: #6f4e37;
-            --accent-soft: rgba(111, 78, 55, 0.10);
-            --line: rgba(111, 78, 55, 0.14);
-            --line-2: rgba(111, 78, 55, 0.36);
-            --btn-bg: #6f4e37;
-            --btn-ink: #fdf8f3;
-            --btn-hover: #543927;
-            --nav-bg: rgba(244, 235, 225, 0.75);
-            --drawer-bg: rgba(244, 235, 225, 0.78);
-            --shadow: 0 10px 28px -12px rgba(59, 38, 24, 0.14);
+            --bg: #F5F5F7;
+            --bg-2: #FFFFFF;
+            --surface: #FFFFFF;
+            --surface-hover: #FAFAFC;
+            --ink: #1D1D1F;
+            --ink-2: #3A3A3D;
+            --mute: #6E6E73;
+            --accent: #0071E3;
+            --accent-soft: rgba(0, 113, 227, 0.08);
+            --line: #D2D2D7;
+            --line-2: rgba(0, 113, 227, 0.40);
+            --btn-bg: #0071E3;
+            --btn-ink: #FFFFFF;
+            --btn-hover: #0077ED;
+            --nav-bg: rgba(245, 245, 247, 0.78);
+            --drawer-bg: rgba(245, 245, 247, 0.80);
+            --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.08);
         }
 
         html { scroll-behavior: smooth; font-size: 16px; overscroll-behavior-y: none; }
@@ -79,7 +82,7 @@
             color: var(--ink);
             line-height: 1.68;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            overflow-x: clip;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -246,12 +249,38 @@
         .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
         .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
 
+        /* ─── SIGNATURE EFFECTS: 1. STAGGERED HERO ENTRANCE ─── */
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroMediaReveal {
+            from { opacity: 0; transform: translateY(20px) scale(0.975); clip-path: inset(0 0 10% 0 round var(--radius)); }
+            to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round var(--radius)); }
+        }
+        @keyframes heroPortraitImg {
+            from { transform: scale(1.07); }
+            to { transform: scale(1); }
+        }
+        .hero-grid h1 { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0ms both; }
+        .hero-positioning { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 80ms both; }
+        .hero-bio { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+        .hero-credentials { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 220ms both; }
+        .hero-ctas { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 290ms both; }
+        .kpi-bar { animation: heroRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 360ms both; }
+        .org-section { animation: heroRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 430ms both; }
+
         .portrait-card {
             overflow: hidden;
             max-width: 370px;
             justify-self: end;
             width: 100%;
             border-color: var(--line-2);
+            animation: heroMediaReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+        }
+        .portrait-frame {
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
         }
         .portrait-card img {
             width: 100%;
@@ -259,7 +288,107 @@
             object-fit: cover;
             object-position: top center;
             display: block;
-            border-bottom: 1px solid var(--line);
+            transform: scale(var(--portrait-scale, 1)) translateY(var(--portrait-y, 0px));
+            transition: transform 0.12s linear;
+            animation: heroPortraitImg 1s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+            will-change: transform;
+        }
+
+        /* ─── SIGNATURE EFFECTS: 2. EDITORIAL SCROLL REVEALS ─── */
+        html.has-reveal [data-reveal] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                border-color 0.25s ease,
+                background-color 0.2s ease;
+        }
+        html.has-reveal [data-reveal="media"] {
+            clip-path: inset(0 0 9% 0 round var(--radius));
+            transform: translateY(24px) scale(0.985);
+        }
+        html.has-reveal [data-reveal="fade"] {
+            transform: none;
+        }
+        html.has-reveal [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+        }
+        html.has-reveal [data-reveal="media"].is-revealed {
+            clip-path: inset(0 0 0 0 round var(--radius));
+        }
+
+        /* ─── SIGNATURE EFFECTS: 3. STICKY-SECTION STORYTELLING ─── */
+        .story-grid {
+            display: grid;
+            grid-template-columns: minmax(250px, 0.68fr) minmax(0, 1.32fr);
+            gap: clamp(2rem, 4.5vw, 4rem);
+            align-items: start;
+        }
+        .story-aside {
+            position: sticky;
+            top: 5.5rem;
+        }
+        .story-aside .section-lead {
+            margin-bottom: 1.5rem;
+        }
+        .story-rail {
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .story-step-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .story-step-title {
+            font-family: var(--display);
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+        .story-progress-track {
+            width: 100%;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--line);
+            overflow: hidden;
+            margin-top: 0.25rem;
+        }
+        .story-progress-fill {
+            height: 100%;
+            width: var(--story-progress, 20%);
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .story-grid .timeline-item {
+            grid-template-columns: 168px minmax(0, 1fr);
+            gap: 0.65rem 1.5rem;
+        }
+        .story-grid .insights-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .story-grid .insights-list,
+        .story-grid .timeline,
+        .story-grid .edu-bar {
+            min-width: 0;
+        }
+        .story-aside .filter-tabs {
+            flex-wrap: wrap;
         }
         .portrait-caption { padding: 1rem 1.2rem; }
         .portrait-name { font-family: var(--display); font-weight: 700; font-size: 0.98rem; }
@@ -656,6 +785,9 @@
             .hero-ctas { order: 6; justify-content: center; }
             .kpi-item { text-align: center; }
             .org-heading { text-align: center; }
+            .story-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .story-aside { position: static; }
+            .story-rail { display: none; }
             .profile-card, .reach-card, .timeline-item, .insights-list { grid-template-columns: 1fr; }
             .edu-bar { grid-template-columns: 1fr; }
             .edu-item { border-right: none; border-bottom: 1px solid var(--line); }
@@ -706,7 +838,15 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after { transition: none !important; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            html.has-reveal [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                clip-path: none !important;
+            }
         }
     </style>
 </head>
@@ -791,7 +931,9 @@
             </div>
 
             <aside class="card portrait-card" aria-label="Portrait of Madhusudhana Rao Gollapudi">
-                <img src="unnamed.jpg" alt="Madhusudhana Rao Gollapudi">
+                <div class="portrait-frame">
+                    <img src="unnamed.jpg" alt="Madhusudhana Rao Gollapudi">
+                </div>
                 <div class="portrait-caption">
                     <div class="portrait-name">Madhusudhana Rao Gollapudi</div>
                     <div class="portrait-role">Technology &amp; Engineering Executive</div>
@@ -1032,11 +1174,23 @@
 
     <!-- EXPERIENCE & EDUCATION -->
     <section id="experience" class="section">
-        <div class="section-eyebrow">Career Summary</div>
-        <h2 class="section-title">Experience &amp; Education</h2>
-        <p class="section-lead">Three decades scaling engineering centres, insurance platforms and global technology delivery.</p>
+        <div class="story-grid">
+            <aside class="story-aside">
+                <div class="section-eyebrow">Career Summary</div>
+                <h2 class="section-title">Experience &amp; Education</h2>
+                <p class="section-lead">Three decades scaling engineering centres, insurance platforms and global technology delivery.</p>
+                <div class="story-rail" id="story-rail" aria-live="polite">
+                    <div class="story-step-meta">
+                        <span id="story-step-index">Chapter 01 / 05</span>
+                        <span id="story-step-period">Apr 2025 – Present</span>
+                    </div>
+                    <div class="story-step-title" id="story-step-title">Independent Board &amp; Executive Advisory</div>
+                    <div class="story-progress-track"><div class="story-progress-fill" id="story-progress-fill"></div></div>
+                </div>
+            </aside>
 
-        <div class="timeline">
+            <div>
+                <div class="timeline" id="story-timeline">
             <article class="card card-highlight timeline-item">
                 <div>
                     <div class="exp-period">Apr 2025 – Present</div>
@@ -1140,24 +1294,25 @@
                 <div class="edu-title">Graduate — Computer Science</div>
             </div>
         </div>
+            </div>
+        </div>
     </section>
 
     <!-- INSIGHTS -->
     <section id="insights" class="section">
-        <div class="insights-bar">
-            <div>
+        <div class="story-grid">
+            <aside class="story-aside">
                 <div class="section-eyebrow">Thought Leadership</div>
-                <h2 class="section-title" style="margin-bottom:0.3rem;">Insights: Articles &amp; Speaking</h2>
-                <p class="section-lead" style="margin-bottom:0;">Articles published on LinkedIn, and recent leadership panels and forums.</p>
-            </div>
-            <div class="filter-tabs" role="tablist" aria-label="Filter insights">
-                <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All (11)</button>
-                <button type="button" class="filter-tab" data-filter="article" role="tab" aria-selected="false">Articles (7)</button>
-                <button type="button" class="filter-tab" data-filter="speaking" role="tab" aria-selected="false">Speaking (4)</button>
-            </div>
-        </div>
+                <h2 class="section-title">Insights: Articles &amp; Speaking</h2>
+                <p class="section-lead">Articles published on LinkedIn, and recent leadership panels and forums.</p>
+                <div class="filter-tabs" role="tablist" aria-label="Filter insights">
+                    <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All (11)</button>
+                    <button type="button" class="filter-tab" data-filter="article" role="tab" aria-selected="false">Articles (7)</button>
+                    <button type="button" class="filter-tab" data-filter="speaking" role="tab" aria-selected="false">Speaking (4)</button>
+                </div>
+            </aside>
 
-        <div class="insights-list" id="writing-list">
+            <div class="insights-list" id="writing-list">
             <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_genai-aws-pacewisdom-share-7501252572909883392-xJTO/" target="_blank" rel="noopener" class="card insight-item" data-kind="speaking">
                 <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Sep 2026 · Bengaluru</span></div>
                 <div class="insight-title">Building Production-Ready GenAI on AWS — Leadership Panel</div>
@@ -1223,6 +1378,7 @@
                 <div class="insight-title">Concept of 'Co-Creation' in building 'Digital Solutions' to enhance revenue at optimal cost</div>
                 <div class="insight-desc">Co-creating digital solutions to enable growth for organisations, drawing on experience since the early 1990s.</div>
             </a>
+            </div>
         </div>
     </section>
 
@@ -1347,6 +1503,114 @@
             scrollAnim = requestAnimationFrame(step);
         });
     });
+
+    // Editorial scroll reveals, portrait depth scrubbing & sticky chapter storytelling
+    (() => {
+        const revealGroups = [
+            '.section > .section-eyebrow, .section > .section-title, .section > .section-lead, .story-aside',
+            '.impact-bento .impact-card',
+            '.profile-card, .reach-card',
+            '.leadership-grid .discipline',
+            '.timeline .timeline-item, .edu-bar',
+            '.insights-list .insight-item',
+            '.contact-banner'
+        ];
+        const allRevealEls = [];
+        revealGroups.forEach(selector => {
+            document.querySelectorAll(selector).forEach((el, idx) => {
+                if (!el.hasAttribute('data-reveal')) {
+                    const isStickyAside = el.classList.contains('story-aside');
+                    const isMedia = el.classList.contains('featured') || el.classList.contains('profile-card') || el.classList.contains('contact-banner') || (el.classList.contains('timeline-item') && el.classList.contains('card-highlight'));
+                    el.setAttribute('data-reveal', isStickyAside ? 'fade' : (isMedia ? 'media' : 'up'));
+                }
+                el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 220)}ms`);
+                allRevealEls.push(el);
+            });
+        });
+
+        const chapters = [...document.querySelectorAll('#story-timeline .timeline-item')];
+        const stepIndex = document.getElementById('story-step-index');
+        const stepPeriod = document.getElementById('story-step-period');
+        const stepTitle = document.getElementById('story-step-title');
+        const progressFill = document.getElementById('story-progress-fill');
+        const portraitCard = document.querySelector('.portrait-card');
+        const portraitImg = portraitCard?.querySelector('img');
+
+        function setChapter(activeIdx) {
+            if (!chapters.length || !stepIndex) return;
+            const total = chapters.length;
+            const idx = Math.max(0, Math.min(total - 1, activeIdx));
+            const current = chapters[idx];
+            chapters.forEach((item, i) => item.classList.toggle('is-active', i === idx));
+            stepIndex.textContent = `Chapter ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+            stepPeriod.textContent = current.querySelector('.exp-period')?.textContent || '';
+            stepTitle.textContent = current.querySelector('.exp-org')?.innerText.replace(/\n+/g, ' · ') || '';
+            if (progressFill) {
+                progressFill.style.setProperty('--story-progress', `${Math.round(((idx + 1) / total) * 100)}%`);
+            }
+        }
+        setChapter(0);
+
+        if (reduceMotion.matches) {
+            allRevealEls.forEach(el => el.classList.add('is-revealed'));
+            return;
+        }
+
+        if ('IntersectionObserver' in window) {
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+                        entry.target.classList.add('is-revealed');
+                        revealObs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+            allRevealEls.forEach(el => revealObs.observe(el));
+        } else {
+            allRevealEls.forEach(el => el.classList.add('is-revealed'));
+        }
+
+        let ticking = false;
+        function updateOnScroll() {
+            ticking = false;
+            const vh = window.innerHeight || 800;
+
+            // Ensure cards scrolled into/above viewport reveal cleanly on fast jumps
+            for (const el of allRevealEls) {
+                if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < vh * 0.95) {
+                    el.classList.add('is-revealed');
+                }
+            }
+
+            // Subtle scroll-linked depth on portrait inside its overflow frame
+            if (portraitCard && portraitImg) {
+                const rect = portraitCard.getBoundingClientRect();
+                const t = Math.max(0, Math.min(1, (140 - rect.top) / (rect.height + 240)));
+                portraitImg.style.setProperty('--portrait-scale', (1 + t * 0.045).toFixed(4));
+                portraitImg.style.setProperty('--portrait-y', `${(-t * 8).toFixed(2)}px`);
+            }
+
+            // Update sticky career chapter closest to upper-middle reading band
+            if (chapters.length) {
+                const readingLine = vh * 0.38;
+                let activeIdx = 0;
+                for (let i = 0; i < chapters.length; i++) {
+                    if (chapters[i].getBoundingClientRect().top <= readingLine) {
+                        activeIdx = i;
+                    }
+                }
+                setChapter(activeIdx);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateOnScroll);
+            }
+        }, { passive: true });
+        updateOnScroll();
+    })();
 </script>
 
 </body>
